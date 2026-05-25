@@ -1,0 +1,91 @@
+{% layout 'theme' %}
+
+{% assign page_title = 'Downloads — ToolCrib Pro' %}
+
+<div class="page-width section" style="padding: 3rem 2rem; max-width: 1200px; margin: 0 auto;">
+
+  <!-- Page Header -->
+  <div style="margin-bottom: 3rem;">
+    <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--tcp-accent);margin-bottom:0.75rem;">Downloads</div>
+    <h1 style="font-family:var(--tcp-font-display);font-weight:800;font-size:2.5rem;color:var(--tcp-text);margin:0 0 1rem;">Resources &amp; Free Files</h1>
+    <p style="color:var(--tcp-muted);max-width:600px;line-height:1.7;font-size:1rem;">Software releases, documentation, and free 3D print files for your shop. Everything you need to get the most out of ToolCrib Pro.</p>
+  </div>
+
+  <!-- SOFTWARE RELEASES -->
+  <h2 class="tcp-section-title">Software Releases</h2>
+  <p class="tcp-section-intro">Latest ToolCrib Pro releases with change logs and update notes.</p>
+
+  <div class="tcp-downloads-grid">
+    <div class="tcp-download-card">
+      <div class="tcp-download-card__icon">📦</div>
+      <h3 class="tcp-download-card__title">ToolCrib Pro v2.0</h3>
+      <p class="tcp-download-card__desc">Major release — Configurable dashboard, PM &amp; Maintenance module, Estimates &amp; Quotes, Schedule view, and expanded calculator library.</p>
+      <div class="tcp-download-card__meta">Released March 2026 &nbsp;·&nbsp; Latest</div>
+      <a href="/products/tool-crib-pro" class="tcp-download-btn">Get ToolCrib Pro →</a>
+    </div>
+    <div class="tcp-download-card">
+      <div class="tcp-download-card__icon">📄</div>
+      <h3 class="tcp-download-card__title">ToolCrib Pro — Feature Sheet</h3>
+      <p class="tcp-download-card__desc">One-page PDF overview of all ToolCrib Pro features. Share with decision makers, shop owners, and managers.</p>
+      <div class="tcp-download-card__meta">PDF &nbsp;·&nbsp; 1 page</div>
+      <a href="{{ 'toolcrib-pro-feature-sheet.pdf' | asset_url }}" class="tcp-download-btn tcp-download-btn--free" download>↓ Download PDF</a>
+    </div>
+    <div class="tcp-download-card">
+      <div class="tcp-download-card__icon">📋</div>
+      <h3 class="tcp-download-card__title">Quick Start Guide</h3>
+      <p class="tcp-download-card__desc">Get your shop up and running in under an hour. Step-by-step setup for tool inventory, users, and your first job file.</p>
+      <div class="tcp-download-card__meta">PDF &nbsp;·&nbsp; Coming Soon</div>
+      <span class="tcp-download-btn tcp-download-btn--free" style="opacity:0.5;cursor:default;">Coming Soon</span>
+    </div>
+  </div>
+
+  <!-- FREE 3D PRINT FILES -->
+  <h2 class="tcp-section-title" style="margin-top:3.5rem;">Free 3D Print Files</h2>
+  <p class="tcp-section-intro">Have a 3D printer? Download free STL files for tool tags and holders. Print as many as you need — forever, for free. PLA, PETG, or ASA recommended.</p>
+
+  <div class="tcp-downloads-grid">
+    <div class="tcp-download-card">
+      <div class="tcp-download-card__icon">🔩</div>
+      <h3 class="tcp-download-card__title">CAT40 Tool Tag Holder</h3>
+      <p class="tcp-download-card__desc">Snap-on tag holder designed for CAT40 tool holders. Keeps your Data Matrix tag firmly attached in a shop environment.</p>
+      <div class="tcp-download-card__meta">STL &nbsp;·&nbsp; FDM &nbsp;·&nbsp; ~30 min print &nbsp;·&nbsp; 124 KB</div>
+      <a href="{{ 'CAT40-Tool-Tag-Holder.stl' | asset_url }}" class="tcp-download-btn tcp-download-btn--free" download>↓ Download STL</a>
+    </div>
+    <div class="tcp-download-card">
+      <div class="tcp-download-card__icon">🔩</div>
+      <h3 class="tcp-download-card__title">HSK63A Tool Tag Holder</h3>
+      <p class="tcp-download-card__desc">Designed for HSK63A tooling. Mounts securely to the holder body and survives high-pressure coolant environments.</p>
+      <div class="tcp-download-card__meta">STL &nbsp;·&nbsp; FDM &nbsp;·&nbsp; ~25 min print &nbsp;·&nbsp; 118 KB</div>
+      <a href="{{ 'HSK63A-Tool-Tag-Holder.stl' | asset_url }}" class="tcp-download-btn tcp-download-btn--free" download>↓ Download STL</a>
+    </div>
+    <div class="tcp-download-card">
+      <div class="tcp-download-card__icon">🔩</div>
+      <h3 class="tcp-download-card__title">Universal Tag Holder (R8/BT30/BT40)</h3>
+      <p class="tcp-download-card__desc">Universal design compatible with R8, BT30, and BT40 tool holders. Great for shops running multiple taper types.</p>
+      <div class="tcp-download-card__meta">STL &nbsp;·&nbsp; FDM &nbsp;·&nbsp; ~20 min print &nbsp;·&nbsp; 96 KB</div>
+      <a href="{{ 'Universal-Tag-Holder-R8-BT30-BT40.stl' | asset_url }}" class="tcp-download-btn tcp-download-btn--free" download>↓ Download STL</a>
+    </div>
+    <div class="tcp-download-card">
+      <div class="tcp-download-card__icon">🏷</div>
+      <h3 class="tcp-download-card__title">Drawer Label Clip Set</h3>
+      <p class="tcp-download-card__desc">Slide-in label clips for tool drawer organization. Fits standard toolbox drawer fronts. Print a full set for your whole shop.</p>
+      <div class="tcp-download-card__meta">STL &nbsp;·&nbsp; FDM &nbsp;·&nbsp; ~15 min print &nbsp;·&nbsp; 44 KB</div>
+      <a href="{{ 'Drawer-Label-Clip-Set.stl' | asset_url }}" class="tcp-download-btn tcp-download-btn--free" download>↓ Download STL</a>
+    </div>
+    <div class="tcp-download-card">
+      <div class="tcp-download-card__icon">📐</div>
+      <h3 class="tcp-download-card__title">More Models Coming</h3>
+      <p class="tcp-download-card__desc">We're adding more tool holders, shop organization parts, and labeling systems. Subscribe to be notified when new files drop.</p>
+      <div class="tcp-download-card__meta">Check back soon</div>
+      <a href="/pages/contact" class="tcp-download-btn tcp-download-btn--free">Notify Me →</a>
+    </div>
+  </div>
+
+  <!-- Back to store -->
+  <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--tcp-border);display:flex;gap:1rem;flex-wrap:wrap;">
+    <a href="/products/tool-crib-pro" class="tcp-download-btn">Get ToolCrib Pro →</a>
+    <a href="/collections/all" class="tcp-download-btn tcp-download-btn--free">Shop Hardware →</a>
+    <a href="/pages/tool-management-software" class="tcp-download-btn tcp-download-btn--free">← Back to Overview</a>
+  </div>
+
+</div>

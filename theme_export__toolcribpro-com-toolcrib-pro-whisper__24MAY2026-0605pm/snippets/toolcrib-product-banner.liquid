@@ -1,0 +1,15 @@
+{% comment %}
+  ToolCrib Pro — Software product page banner
+  Shows a "Full feature overview" callout with link back to landing page
+  Include at top of product description for the ToolCrib Pro software product
+{% endcomment %}
+
+{% if product.tags contains 'toolcrib-pro' or product.handle == 'tool-crib-pro' %}
+<div class="tcp-more-info-banner">
+  <p>
+    <strong>Want to see everything ToolCrib Pro can do?</strong><br>
+    Full feature walkthrough, real app screenshots, calculators, and pricing — all on one page.
+  </p>
+  <a href="/pages/tool-management-software">View Full Overview →</a>
+</div>
+{% endif %}

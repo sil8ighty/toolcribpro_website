@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "toolcrib_landing": {
+      "type": "toolcrib-landing",
+      "settings": {}
+    }
+  },
+  "order": [
+    "toolcrib_landing"
+  ]
+}

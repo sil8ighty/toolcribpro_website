@@ -1,0 +1,185 @@
+﻿<!doctype html>
+<html
+  class="no-js{% if request.design_mode %} shopify-design-mode{% endif %}"
+  lang="{{ request.locale.iso_code }}"
+>
+  <head>
+    {%- if settings.favicon != blank -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+      >
+    {%- endif -%}
+
+    {% comment %} This a way to wait for main content to load when navigating to a new page so that the view transitions can work consistently {% endcomment %}
+    <link
+      rel="expect"
+      href="#MainContent"
+      blocking="render"
+      id="view-transition-render-blocker"
+    >
+
+    {%- render 'meta-tags' -%}
+    {%- render 'toolcrib-seo' -%}
+    {%- render 'stylesheets' -%}
+    {%- render 'fonts' -%}
+    {%- render 'scripts' -%}
+    {%- render 'theme-styles-variables' -%}
+    {%- render 'color-schemes' -%}
+
+    {% if request.design_mode %}
+      {%- render 'theme-editor' -%}
+    {% endif %}
+
+
+  <!-- ToolCrib Pro Brand Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ 'toolcrib-brand.css' | asset_url }}">
+
+
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}" data-theme="dark">
+    <!-- Grid background overlay (inline styles to prevent theme CSS override) -->
+    <div id="tcp-grid-bg" aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,0.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.12) 1px,transparent 1px);background-size:48px 48px;opacity:0.3;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 30%,transparent 80%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black 30%,transparent 80%);"></div>
+
+    {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
+    <div id="header-group">
+      {% sections 'header-group' %}
+    </div>
+
+    <!-- Dark/Light mode toggle (floating) -->
+    <button id="tcp-theme-toggle" aria-label="Toggle light/dark mode" title="Toggle light/dark mode" style="position:fixed;bottom:24px;right:24px;z-index:999;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.14);background:rgba(28,32,40,0.9);color:#94a3b8;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.3);backdrop-filter:blur(8px);">
+      <svg class="tcp-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="tcp-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+
+    <script
+      src="{{ 'critical.js' | asset_url }}"
+      type="module"
+      async
+      blocking="render"
+    ></script>
+
+    <main
+      id="MainContent"
+      class="content-for-layout"
+      role="main"
+      data-page-transition-enabled="{{ settings.page_transition_enabled }}"
+      data-product-transition="{{ settings.transition_to_main_product }}"
+      data-template="{{ template }}"
+    >
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {% render 'search-modal' %}
+
+    {% if settings.quick_add or settings.mobile_quick_add %}
+      {% render 'quick-add-modal' %}
+    {% endif %}
+    <!-- Theme toggle script -->
+    <script>
+    (function(){
+      var b = document.body;
+      var html = document.documentElement;
+      var t = document.getElementById('tcp-theme-toggle');
+      var grid = document.getElementById('tcp-grid-bg');
+      var sunIcon = t ? t.querySelector('.tcp-icon-sun') : null;
+      var moonIcon = t ? t.querySelector('.tcp-icon-moon') : null;
+      var theme = localStorage.getItem('tcp-theme') || 'dark';
+
+      function applyTheme(th) {
+        b.setAttribute('data-theme', th);
+        html.setAttribute('data-theme', th);
+
+        if (th === 'light') {
+          b.style.backgroundColor = '#f4f5f7';
+          b.style.color = '#1a1d21';
+          if (grid) grid.style.backgroundImage = 'linear-gradient(rgba(0,0,0,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.06) 1px,transparent 1px)';
+          if (t) { t.style.background = 'rgba(255,255,255,0.9)'; t.style.borderColor = 'rgba(0,0,0,0.12)'; t.style.color = '#5a6270'; }
+          if (sunIcon) sunIcon.style.display = 'none';
+          if (moonIcon) moonIcon.style.display = 'block';
+          // Force all shopify sections
+          document.querySelectorAll('.shopify-section, [class*="color-scheme"], .color-background-1, .color-background-2').forEach(function(el) {
+            el.style.backgroundColor = '#f4f5f7';
+            el.style.color = '#1a1d21';
+          });
+          document.querySelectorAll('.card, .card-wrapper, .card__inner, .product-card').forEach(function(el) {
+            el.style.backgroundColor = '#ffffff';
+            el.style.borderColor = 'rgba(0,0,0,0.08)';
+          });
+          document.querySelectorAll('#header-group, .header, header-component, .header__wrapper').forEach(function(el) {
+            el.style.backgroundColor = 'rgba(244,245,247,0.95)';
+            el.style.borderBottomColor = 'rgba(0,0,0,0.08)';
+          });
+          document.querySelectorAll('h1,h2,h3,h4,.card__heading,.product-card__title').forEach(function(el) {
+            el.style.color = '#1a1d21';
+          });
+          document.querySelectorAll('.header__menu-item a, nav a, .list-menu__item a').forEach(function(el) {
+            el.style.color = '#5a6270';
+          });
+          document.querySelectorAll('footer, .footer, #shopify-section-footer-group').forEach(function(el) {
+            el.style.backgroundColor = '#ffffff';
+            el.style.borderTopColor = 'rgba(0,0,0,0.08)';
+          });
+          document.querySelectorAll('footer a, footer p, footer span').forEach(function(el) {
+            el.style.color = '#7a8190';
+          });
+          document.querySelectorAll('.announcement-bar').forEach(function(el) {
+            el.style.backgroundColor = 'rgba(196,112,9,0.06)';
+          });
+        } else {
+          b.style.backgroundColor = '#13161b';
+          b.style.color = '#f1f5f9';
+          if (grid) grid.style.backgroundImage = 'linear-gradient(rgba(255,255,255,0.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.12) 1px,transparent 1px)';
+          if (t) { t.style.background = 'rgba(28,32,40,0.9)'; t.style.borderColor = 'rgba(255,255,255,0.14)'; t.style.color = '#94a3b8'; }
+          if (sunIcon) sunIcon.style.display = 'block';
+          if (moonIcon) moonIcon.style.display = 'none';
+          document.querySelectorAll('.shopify-section, [class*="color-scheme"], .color-background-1, .color-background-2').forEach(function(el) {
+            el.style.backgroundColor = '#13161b';
+            el.style.color = '#f1f5f9';
+          });
+          document.querySelectorAll('.card, .card-wrapper, .card__inner, .product-card').forEach(function(el) {
+            el.style.backgroundColor = '#1c2028';
+            el.style.borderColor = 'rgba(255,255,255,0.08)';
+          });
+          document.querySelectorAll('#header-group, .header, header-component, .header__wrapper').forEach(function(el) {
+            el.style.backgroundColor = 'rgba(19,22,27,0.92)';
+            el.style.borderBottomColor = 'rgba(255,255,255,0.08)';
+          });
+          document.querySelectorAll('h1,h2,h3,h4,.card__heading,.product-card__title').forEach(function(el) {
+            el.style.color = '#f1f5f9';
+          });
+          document.querySelectorAll('.header__menu-item a, nav a, .list-menu__item a').forEach(function(el) {
+            el.style.color = '#94a3b8';
+          });
+          document.querySelectorAll('footer, .footer, #shopify-section-footer-group').forEach(function(el) {
+            el.style.backgroundColor = '#1c2028';
+            el.style.borderTopColor = 'rgba(255,255,255,0.08)';
+          });
+          document.querySelectorAll('footer a, footer p, footer span').forEach(function(el) {
+            el.style.color = '#64748b';
+          });
+          document.querySelectorAll('.announcement-bar').forEach(function(el) {
+            el.style.backgroundColor = 'rgba(232,133,12,0.1)';
+          });
+        }
+      }
+
+      applyTheme(theme);
+      if (t) t.addEventListener('click', function(){
+        theme = theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('tcp-theme', theme);
+        applyTheme(theme);
+      });
+    })();
+    </script>
+  </body>
+</html>

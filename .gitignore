@@ -1,0 +1,25 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+nul
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# NOTE: theme-export `.zip` files are intentionally NOT ignored —
+# they are the packaged-upload backups tracked alongside the source
+# theme folders. If iteration churn ever bloats the history with too
+# many large zips, consider using Git LFS for *.zip going forward.

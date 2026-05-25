@@ -1,0 +1,187 @@
+{% comment %}
+  ToolCrib Pro SEO layer
+  Adds crawl directives and structured data that matches visible page content.
+{% endcomment %}
+
+{%- liquid
+  assign tcp_desc = page_description | default: shop.description | default: 'ToolCrib Pro is machine shop tool management software for CNC shops. Track tools, holders, consumable pools, metrology, jobs, maintenance, stock materials, scheduling, and 49 calculators and reference tools.'
+  assign tcp_home = request.origin
+  assign tcp_logo = 'toolcrib-logo-light.svg' | asset_url | prepend: 'https:'
+-%}
+
+<meta name="robots" content="{% if request.page_type == 'search' %}noindex,follow{% else %}index,follow,max-image-preview:large{% endif %}">
+
+{% unless page_description %}
+  <meta name="description" content="{{ tcp_desc | escape }}">
+{% endunless %}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ tcp_home }}/#organization",
+      "name": "ToolCrib Pro",
+      "url": "{{ tcp_home }}",
+      "logo": "{{ tcp_logo }}",
+      "sameAs": [
+        "{{ tcp_home }}"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ tcp_home }}/#website",
+      "url": "{{ tcp_home }}",
+      "name": "ToolCrib Pro",
+      "publisher": {
+        "@id": "{{ tcp_home }}/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{{ tcp_home }}/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    {% if request.page_type == 'index' or template.suffix == 'tool-management-software' %}
+    ,
+    {
+      "@type": "SoftwareApplication",
+      "@id": "{{ tcp_home }}/#software",
+      "name": "ToolCrib Pro",
+      "url": "{{ tcp_home }}",
+      "description": {{ tcp_desc | json }},
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Windows, Web",
+      "publisher": {
+        "@id": "{{ tcp_home }}/#organization"
+      },
+      "featureList": [
+        "Tool check-in, checkout, transfer, repair, and retirement workflows",
+        "Milling tools, turning tools, holders, vises, fixtures, machines, metrology, EDM tools, gear tools, and grinding tools",
+        "Printable tool tags and Data Matrix style scanning",
+        "Gauge length current, previous, history, nominal, tolerance, and measurement source records",
+        "Tool assembly records with holder, spindle interface, projection, length offset, and diameter offset data",
+        "Per-material feeds and speeds profiles attached to tool records",
+        "Regrind queue and regrind lifecycle tracking",
+        "Consumable pools for inserts, cutters, drills, taps, reamers, boring bars, gear cutters, EDM wire, electrodes, grinding wheels, abrasives, coolant, filters, tooling components, and raw material",
+        "Consumable inventory analytics with low stock, runout prediction, trend tracking, monthly spend, transactions, and vendor price history",
+        "Vendor pricing, order links, manufacturer data, and reorder notes",
+        "CAM integration and simulation data fields",
+        "Job file repository for G-code, CAD, PDFs, documents, photos, setup sheets, inspection requirements, and setup details",
+        "Tool pocket, turret, station, and offset mapping by setup",
+        "QC steps, first article, SPC charts, inspection results, and customer QC reports",
+        "Time tracking, cost tracking, actual vs estimated time, and profit margin by job",
+        "Machine maintenance records with schedules, receipts, work orders, documents, photos, warnings, downtime, costs, and machine parameters",
+        "Metrology check-out, check-in, calibration certificates, calibration history, due dates, providers, costs, and out-of-service workflows",
+        "Fixture and workholding location tracking",
+        "Stock material inventory, quick add, consume stock, location tracking, material source tracking, and stock reports",
+        "Estimating, quote printing, invoice management, payment recording, packing slips, and scheduling",
+        "Customizable drag-resize dashboard widgets",
+        "Inventory, consumables, stock materials, calibration, maintenance, schedule, estimates, low stock, and user activity reports",
+        "49 machining calculators and reference tools",
+        "Speeds and feeds, tap drill, chamfer, reaming, thread milling, lathe threading, bolt circle, surface finish, ISO 286 fits, hardness, gear, and taper calculators",
+        "GD&T reference guide and machinability database",
+        "Offline-ready shop floor workflow"
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Starter",
+          "price": "49",
+          "priceCurrency": "{{ cart.currency.iso_code | default: 'USD' }}",
+          "category": "SaaS subscription",
+          "description": "2 users: 1 office and 1 shop floor"
+        },
+        {
+          "@type": "Offer",
+          "name": "Growth",
+          "price": "129",
+          "priceCurrency": "{{ cart.currency.iso_code | default: 'USD' }}",
+          "category": "SaaS subscription",
+          "description": "2-5 users"
+        },
+        {
+          "@type": "Offer",
+          "name": "Shop",
+          "price": "249",
+          "priceCurrency": "{{ cart.currency.iso_code | default: 'USD' }}",
+          "category": "SaaS subscription",
+          "description": "Up to 15 users"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "{{ canonical_url }}#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does ToolCrib Pro work without internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolCrib Pro is designed for offline shop-floor work and can sync when connectivity is available."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we use scanners?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolCrib Pro is designed around Data Matrix style workflows and works with common camera and scanner setups."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What calculators are included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ToolCrib Pro includes 49 calculators and reference tools, including speeds and feeds, tap drill, chamfer, reaming, thread milling, lathe threading, bolt circle, ISO 286 fits, hardness, gear, taper, surface finish, geometry, and setup math."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What consumable pools can ToolCrib Pro track?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ToolCrib Pro tracks consumable pools for inserts, cutters, drills, taps, reamers, boring bars, gear cutters, EDM wire, electrodes, grinding wheels, abrasives, coolant, filters, tooling components, raw materials, and custom items."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does ToolCrib Pro include reference data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolCrib Pro includes a GD&T reference guide, machinability database, hardness reference, ISO material groups, surface finish data, tap and drill charts, and machining formulas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can ToolCrib Pro store job files and setup information?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. ToolCrib Pro is designed to organize job records with G-code, setup sheets, inspection requirements, photos, tools, setup details, notes, and related shop context."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can ToolCrib Pro track machine maintenance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Shops can record machine service, schedules, warnings, receipts, documents, photos, parameters, and maintenance history."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which plan should a small shop choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Starter is best for one office user and one shop-floor user. Growth fits shops where several people need access."
+          }
+        }
+      ]
+    }
+    {% endif %}
+  ]
+}
+</script>
