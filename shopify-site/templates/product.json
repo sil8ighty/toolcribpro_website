@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "product-main": {
+      "type": "product-template",
+      "settings": {}
+    }
+  },
+  "order": [
+    "product-main"
+  ]
+}

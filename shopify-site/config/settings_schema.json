@@ -1,0 +1,253 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "ToolCrib Pro",
+    "theme_version": "1.0.0",
+    "theme_author": "ToolCrib Pro",
+    "theme_documentation_url": "https://toolcribpro.com/docs",
+    "theme_support_url": "https://toolcribpro.com/support"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Primary colors"
+      },
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary (Navy)",
+        "default": "#1e3a5f"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent (Orange)",
+        "default": "#d4842a"
+      },
+      {
+        "type": "color",
+        "id": "color_success",
+        "label": "Success (Green)",
+        "default": "#0d9488"
+      },
+      {
+        "type": "header",
+        "content": "Background colors"
+      },
+      {
+        "type": "color",
+        "id": "color_bg_dark",
+        "label": "Dark background",
+        "default": "#0f172a"
+      },
+      {
+        "type": "color",
+        "id": "color_bg_light",
+        "label": "Light background",
+        "default": "#f8fafc"
+      },
+      {
+        "type": "header",
+        "content": "Text colors"
+      },
+      {
+        "type": "color",
+        "id": "color_text_primary",
+        "label": "Primary text",
+        "default": "#1e293b"
+      },
+      {
+        "type": "color",
+        "id": "color_text_secondary",
+        "label": "Secondary text",
+        "default": "#64748b"
+      },
+      {
+        "type": "color",
+        "id": "color_text_on_dark",
+        "label": "Text on dark background",
+        "default": "#f1f5f9"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Body typography"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body font",
+        "default": "inter_n4"
+      },
+      {
+        "type": "range",
+        "id": "font_body_size",
+        "label": "Base font size (px)",
+        "min": 14,
+        "max": 20,
+        "step": 1,
+        "default": 16,
+        "unit": "px"
+      },
+      {
+        "type": "header",
+        "content": "Heading typography"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading font",
+        "default": "inter_n7"
+      },
+      {
+        "type": "select",
+        "id": "font_heading_weight",
+        "label": "Heading font weight",
+        "options": [
+          { "value": "600", "label": "Semi-bold" },
+          { "value": "700", "label": "Bold" },
+          { "value": "800", "label": "Extra-bold" }
+        ],
+        "default": "700"
+      }
+    ]
+  },
+  {
+    "name": "Logo & Branding",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image"
+      },
+      {
+        "type": "range",
+        "id": "logo_max_width",
+        "label": "Logo max width (px)",
+        "min": 80,
+        "max": 300,
+        "step": 10,
+        "default": 160,
+        "unit": "px"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Social media links"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "X (Twitter) URL"
+      },
+      {
+        "type": "text",
+        "id": "social_linkedin",
+        "label": "LinkedIn URL"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube URL"
+      },
+      {
+        "type": "text",
+        "id": "social_github",
+        "label": "GitHub URL"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      }
+    ]
+  },
+  {
+    "name": "Announcement bar",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "announcement_bar_enabled",
+        "label": "Show announcement bar",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "announcement_bar_text",
+        "label": "Announcement text",
+        "default": "Welcome to ToolCrib Pro"
+      },
+      {
+        "type": "url",
+        "id": "announcement_bar_link",
+        "label": "Announcement link"
+      },
+      {
+        "type": "color",
+        "id": "announcement_bar_bg",
+        "label": "Announcement bar background",
+        "default": "#d4842a"
+      },
+      {
+        "type": "color",
+        "id": "announcement_bar_text_color",
+        "label": "Announcement bar text color",
+        "default": "#ffffff"
+      }
+    ]
+  },
+  {
+    "name": "Footer",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Footer content"
+      },
+      {
+        "type": "richtext",
+        "id": "footer_about_text",
+        "label": "Footer about text",
+        "default": "<p>ToolCrib Pro is precision manufacturing software for shops that refuse to guess. Tool management, job costing, and inventory — unified.</p>"
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_show_social",
+        "label": "Show social links in footer",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "footer_show_newsletter",
+        "label": "Show newsletter signup in footer",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_heading",
+        "label": "Newsletter heading",
+        "default": "Stay sharp"
+      },
+      {
+        "type": "text",
+        "id": "footer_newsletter_subtext",
+        "label": "Newsletter subtext",
+        "default": "Manufacturing insights, product updates, and tooling tips. No spam."
+      }
+    ]
+  }
+]

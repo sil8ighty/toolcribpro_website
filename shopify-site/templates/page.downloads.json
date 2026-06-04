@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "downloads-main": {
+      "type": "page-downloads",
+      "settings": {}
+    }
+  },
+  "order": [
+    "downloads-main"
+  ]
+}

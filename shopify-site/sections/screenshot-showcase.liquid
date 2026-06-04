@@ -1,0 +1,327 @@
+<section class="screenshot-showcase" id="screenshot-showcase-{{ section.id }}">
+  <div class="screenshot-showcase__container">
+    <div class="screenshot-showcase__header">
+      <span class="screenshot-showcase__eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="screenshot-showcase__title">{{ section.settings.title }}</h2>
+      <p class="screenshot-showcase__subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+
+    <div class="screenshot-showcase__toolbar">
+      <div class="screenshot-showcase__tabs" role="tablist" aria-label="App screens">
+        {% for block in section.blocks %}
+          <button
+            class="screenshot-showcase__tab{% if forloop.first %} screenshot-showcase__tab--active{% endif %}"
+            role="tab"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-controls="showcase-panel-{{ forloop.index }}"
+            data-tab-index="{{ forloop.index }}"
+            {{ block.shopify_attributes }}
+          >
+            {{ block.settings.tab_label }}
+          </button>
+        {% endfor %}
+      </div>
+      <div class="screenshot-showcase__theme-toggle" aria-label="Theme preview">
+        <button class="screenshot-showcase__toggle-btn screenshot-showcase__toggle-btn--active" data-theme="light" type="button">Light</button>
+        <button class="screenshot-showcase__toggle-btn" data-theme="dark" type="button">Dark</button>
+      </div>
+    </div>
+
+    <div class="screenshot-showcase__display">
+      {% for block in section.blocks %}
+        {% assign light_src = block.settings.fallback_light | asset_url %}
+        {% assign dark_src = block.settings.fallback_dark | asset_url %}
+        {% if block.settings.screenshot_light != blank %}
+          {% assign light_src = block.settings.screenshot_light | image_url: width: 1400 %}
+        {% endif %}
+        {% if block.settings.screenshot_dark != blank %}
+          {% assign dark_src = block.settings.screenshot_dark | image_url: width: 1400 %}
+        {% endif %}
+        <article
+          class="screenshot-showcase__panel{% if forloop.first %} screenshot-showcase__panel--active{% endif %}"
+          id="showcase-panel-{{ forloop.index }}"
+          role="tabpanel"
+          data-panel-index="{{ forloop.index }}"
+        >
+          <div class="screenshot-showcase__browser-frame">
+            <div class="screenshot-showcase__browser-bar">
+              <span></span><span></span><span></span>
+              <strong>ToolCrib Pro / {{ block.settings.tab_label }}</strong>
+            </div>
+            <div class="screenshot-showcase__browser-content">
+              <img src="{{ light_src }}" alt="{{ block.settings.tab_label }} app screen" class="screenshot-showcase__img screenshot-showcase__img--light screenshot-showcase__img--visible" loading="lazy">
+              <img src="{{ dark_src }}" alt="{{ block.settings.tab_label }} dark app screen" class="screenshot-showcase__img screenshot-showcase__img--dark" loading="lazy">
+            </div>
+          </div>
+          <details class="screenshot-showcase__details" open>
+            <summary>{{ block.settings.summary }}</summary>
+            <p>{{ block.settings.description }}</p>
+          </details>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .screenshot-showcase {
+    padding: clamp(64px, 8vw, 104px) 0;
+    background:
+      linear-gradient(90deg, rgba(213, 221, 227, 0.52) 1px, transparent 1px),
+      linear-gradient(rgba(213, 221, 227, 0.52) 1px, transparent 1px),
+      #eef1f3;
+    background-size: 88px 88px, 88px 88px, auto;
+  }
+
+  .screenshot-showcase__container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(18px, 4vw, 40px);
+  }
+
+  .screenshot-showcase__header {
+    max-width: 760px;
+    margin: 0 auto 34px;
+    text-align: center;
+  }
+
+  .screenshot-showcase__eyebrow {
+    color: #246d86;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .screenshot-showcase__title {
+    margin: 12px 0 14px;
+    color: #18212a;
+    font-size: clamp(2rem, 4vw, 3.05rem);
+    line-height: 1.08;
+    letter-spacing: 0;
+  }
+
+  .screenshot-showcase__subtitle {
+    max-width: 690px;
+    margin: 0 auto;
+    color: #66727b;
+    font-size: 1.04rem;
+    line-height: 1.62;
+  }
+
+  .screenshot-showcase__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .screenshot-showcase__tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .screenshot-showcase__tab,
+  .screenshot-showcase__toggle-btn {
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid #d5dde3;
+    border-radius: 10px;
+    background: #fff;
+    color: #66727b;
+    font: 700 0.85rem/1 'Inter', system-ui, sans-serif;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.78);
+  }
+
+  .screenshot-showcase__tab--active,
+  .screenshot-showcase__toggle-btn--active {
+    background: #246d86;
+    border-color: #246d86;
+    color: #fff;
+  }
+
+  .screenshot-showcase__theme-toggle {
+    display: inline-flex;
+    gap: 6px;
+    padding: 4px;
+    background: #e7ecef;
+    border: 1px solid #d5dde3;
+    border-radius: 12px;
+  }
+
+  .screenshot-showcase__panel {
+    display: none;
+  }
+
+  .screenshot-showcase__panel--active {
+    display: grid;
+    gap: 16px;
+  }
+
+  .screenshot-showcase__browser-frame {
+    overflow: hidden;
+    background: #161719;
+    border: 1px solid #303238;
+    border-radius: 18px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.035), 0 18px 42px rgba(39, 53, 63, 0.18);
+  }
+
+  .screenshot-showcase__browser-bar {
+    display: grid;
+    grid-template-columns: 10px 10px 10px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 16px;
+    background: #1c1d20;
+    border-bottom: 1px solid #303238;
+  }
+
+  .screenshot-showcase__browser-bar span {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #454851;
+  }
+
+  .screenshot-showcase__browser-bar strong {
+    min-width: 0;
+    overflow: hidden;
+    color: #a1a5aa;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .screenshot-showcase__browser-content {
+    background: #0d0d0f;
+    line-height: 0;
+  }
+
+  .screenshot-showcase__img {
+    display: none;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  .screenshot-showcase__img--visible {
+    display: block;
+  }
+
+  .screenshot-showcase__details {
+    background: #fff;
+    border: 1px solid #d5dde3;
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.78);
+  }
+
+  .screenshot-showcase__details summary {
+    color: #18212a;
+    cursor: pointer;
+    font-weight: 800;
+  }
+
+  .screenshot-showcase__details p {
+    margin: 10px 0 0;
+    color: #66727b;
+    line-height: 1.58;
+  }
+
+  @media (max-width: 720px) {
+    .screenshot-showcase__toolbar {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .screenshot-showcase__tabs,
+    .screenshot-showcase__theme-toggle {
+      width: 100%;
+    }
+
+    .screenshot-showcase__tab {
+      flex: 1 1 44%;
+    }
+  }
+</style>
+
+<script>
+  (function() {
+    var section = document.getElementById('screenshot-showcase-{{ section.id }}');
+    if (!section) return;
+
+    var tabs = section.querySelectorAll('.screenshot-showcase__tab');
+    var panels = section.querySelectorAll('.screenshot-showcase__panel');
+    tabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        var index = tab.getAttribute('data-tab-index');
+        tabs.forEach(function(item) {
+          item.classList.remove('screenshot-showcase__tab--active');
+          item.setAttribute('aria-selected', 'false');
+        });
+        panels.forEach(function(panel) {
+          panel.classList.remove('screenshot-showcase__panel--active');
+        });
+        tab.classList.add('screenshot-showcase__tab--active');
+        tab.setAttribute('aria-selected', 'true');
+        var target = section.querySelector('[data-panel-index="' + index + '"]');
+        if (target) target.classList.add('screenshot-showcase__panel--active');
+      });
+    });
+
+    section.querySelectorAll('.screenshot-showcase__toggle-btn').forEach(function(button) {
+      button.addEventListener('click', function() {
+        var theme = button.getAttribute('data-theme');
+        section.querySelectorAll('.screenshot-showcase__toggle-btn').forEach(function(item) {
+          item.classList.remove('screenshot-showcase__toggle-btn--active');
+        });
+        button.classList.add('screenshot-showcase__toggle-btn--active');
+        section.querySelectorAll('.screenshot-showcase__img--light').forEach(function(img) {
+          img.classList.toggle('screenshot-showcase__img--visible', theme === 'light');
+        });
+        section.querySelectorAll('.screenshot-showcase__img--dark').forEach(function(img) {
+          img.classList.toggle('screenshot-showcase__img--visible', theme === 'dark');
+        });
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Screenshot Showcase",
+  "tag": "section",
+  "class": "section-screenshot-showcase",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Explore the app" },
+    { "type": "text", "id": "title", "label": "Section Title", "default": "See how the app fits real shop work" },
+    { "type": "textarea", "id": "subtitle", "label": "Section Subtitle", "default": "Real screens make the product tangible: inventory, jobs, machines, calibration, materials, maintenance, and reporting in one system." }
+  ],
+  "blocks": [
+    {
+      "type": "screenshot_tab",
+      "name": "Screenshot Tab",
+      "settings": [
+        { "type": "text", "id": "tab_label", "label": "Tab Label", "default": "Dashboard" },
+        { "type": "image_picker", "id": "screenshot_light", "label": "Screenshot (Light Mode)" },
+        { "type": "image_picker", "id": "screenshot_dark", "label": "Screenshot (Dark Mode)" },
+        { "type": "text", "id": "fallback_light", "label": "Fallback light asset filename", "default": "marketing-dashboard-light.png" },
+        { "type": "text", "id": "fallback_dark", "label": "Fallback dark asset filename", "default": "marketing-dashboard-dark.png" },
+        { "type": "text", "id": "summary", "label": "Expandable summary", "default": "What this screen helps with" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "See what the team can do here and why it matters during daily shop work." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Screenshot Showcase" }]
+}
+{% endschema %}

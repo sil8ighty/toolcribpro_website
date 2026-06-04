@@ -4,22 +4,24 @@ Single source of truth for the Shopify website/theme work. Update this file at t
 
 ## Current Theme
 
-- Working folder: `website/theme_export__toolcribpro-com-toolcrib-pro-whisper__24MAY2026-0605pm`
-- Latest packaged upload ZIP: `website/toolcrib-pro-redesign-shopify-root.zip`
+- Working folder: `shopify-site`
+- Latest packaged upload ZIP: `toolcrib-pro-shopify-theme.zip`
 - Platform: Shopify theme export
 - Storefront domain: `toolcribpro.com`
 - Public storefront status seen on 2026-05-24: password/opening-soon mode
+- Previous May export retained for backup: `theme_export__toolcribpro-com-toolcrib-pro-whisper__24MAY2026-0605pm`
 
 ## Primary Files
 
-- Homepage template: `templates/index.json`
-- Software overview template: `templates/page.tool-management-software.liquid`
-- New reusable landing section: `sections/toolcrib-landing.liquid`
-- Global theme layout: `layout/theme.liquid`
-- Brand and landing CSS: `assets/toolcrib-brand.css`
-- SEO structured data snippet: `snippets/toolcrib-seo.liquid`
-- Product page ToolCrib banner: `snippets/toolcrib-product-banner.liquid`
-- Downloads page: `templates/page.downloads.liquid`
+- Homepage template: `shopify-site/templates/index.json`
+- Global theme layout: `shopify-site/layout/theme.liquid`
+- Main stylesheet: `shopify-site/assets/main.css`
+- Screenshot showcase section: `shopify-site/sections/screenshot-showcase.liquid`
+- Feature explorer section: `shopify-site/sections/feature-deep-dive.liquid`
+- Product ecosystem section: `shopify-site/sections/product-ecosystem.liquid`
+- Pricing preview: `shopify-site/sections/pricing-preview.liquid`
+- Setup guide: `shopify-site/SETUP.md`
+- Upload zip: `toolcrib-pro-shopify-theme.zip`
 
 ## Product Positioning
 
@@ -50,7 +52,7 @@ Important benefits currently used on site:
 
 ## Pricing
 
-Current SaaS pricing to keep consistent across site copy, Shopify products/variants, JSON-LD, and product descriptions:
+Current software pricing to keep consistent across site copy, Shopify products/variants, JSON-LD, and product descriptions:
 
 - Starter: `$49/mo`
   - 2 users total
@@ -65,29 +67,17 @@ Important: Shopify Admin product/variant/subscription setup still needs to match
 
 ## Design Direction
 
-Current direction chosen on 2026-05-24 and superseded by the full landing rebuild:
+Current direction as of 2026-06-03:
 
-- Full rip-and-replace SaaS/product landing page using the `tcp2-*` class system
-- Stronger premium UX with clear section-to-section contrast, alternating dark/light bands, tactile cards, and more distinct tab/button states
-- IBM Plex Mono display/label type and IBM Plex Sans body/UI text loaded in `layout/theme.liquid`
-- Refined precision-industrial color system:
-  - Dark base: `#080d14`, `#0b1118`, `#0f1620`, `#111923`, `#172232`, `#192433`
-  - Primary action accent: app matte steel blue `#7a9cbd`
-  - Hover/action highlight: `#8faecc`
-  - Deep steel blue for light-mode/secondary states: `#3d5a7a`
-  - Supporting operational green: `#6fbf8a`
-  - Warning/attention color: `#e0a94b`
-  - Critical/accent red: `#d8665a`
-- Cards use restrained radius around `8px`; existing older theme cards may still vary
-- Homepage and software overview now share the same reusable landing section
-- Color note: copper/orange has been removed from the active landing palette. Current direction is graphite + the app's matte steel blue + operational green/amber/red signal colors so the site feels more like ToolCrib Pro itself.
-- Full feature list uses the "Feature lab" tabbed explorer, not a long stacked list or visible "audit" callout.
-- Avoid decorative glow/orb backgrounds. Current landing uses linear tonal bands instead of circular glow spots.
-- Typography direction: straighter, lighter, more technical type. Use IBM Plex Mono for hero/section headings, labels, pricing, tabs, and data-like UI; use IBM Plex Sans for longer body copy.
-- Design inspiration notes from Figma web design trends and current SaaS/landing-page research:
-  - Borrowed bold typography, dark-mode depth, vibrant but controlled accent color, hover/motion rhythm, and immersive/product-led presentation.
-  - Avoided gimmickier trends like collage, anti-design, and gamification because they do not fit a serious machine-shop SaaS.
-  - Use interactive/segmented exploration for dense product capabilities so visitors can skim by their role/problem.
+- Lead with the ToolCrib Pro app, then route naturally into hardware, digital packs, and rollout services.
+- Keep the current dark background with gold grid and horizontal rule treatment.
+- Use the actual ToolCrib Pro logo assets in Shopify theme branding.
+- Use app-aligned Inter / JetBrains Mono typography from the current product.
+- Avoid internal website-building language in customer-facing copy.
+- Avoid visible internal planning terms like "buyer story" and "conversion angle"; use customer outcomes instead.
+- Show concrete product value: tool tracking, card/list views, light/dark modes, CRM, accounting, tool presetting, tool tag tracking, auto-populated ID tags, job repository storage, drawings, setup sheets, programs, models, G-code, notes, calibration, maintenance, materials, and consumables.
+- Explain savings potential as the cost of search time, missing job context, duplicate tooling, rush purchasing, calibration scramble, and preventable downtime.
+- Use generated app screenshots from real seeded job-shop demo data rather than stale screenshots.
 
 ## SEO And Indexing
 
@@ -132,6 +122,16 @@ Notes:
 
 ## Validation Done
 
+2026-06-03:
+
+- Copied current Shopify theme source to `shopify-site`.
+- Copied current upload artifact to `toolcrib-pro-shopify-theme.zip`.
+- Verified `shopify-site/assets` contains 18 `marketing-*.png` screenshots.
+- App-side screenshot capture script was run before copy and regenerated dashboard, tooling card/list, jobs card/list, presetting, CRM, accounting, invoices, machines, metrology, stock materials, and consumables screens.
+- Confirmed the homepage JSON parsed in the app workspace before packaging.
+- Confirmed no remaining customer-visible internal planning phrases in the app workspace theme/preview scan.
+- Confirmed `npm.cmd run build` succeeds in the app workspace.
+
 2026-05-24:
 
 - Confirmed homepage `templates/index.json` parses as JSON.
@@ -147,6 +147,19 @@ Notes:
 - Repacked `website/toolcrib-pro-redesign-shopify-root.zip` after the technical type pass and verified root ZIP entries for `layout/theme.liquid`, `sections/toolcrib-landing.liquid`, `templates/index.json`, `snippets/toolcrib-seo.liquid`, `assets/toolcrib-brand.css`, and `config/settings_data.json`.
 
 ## Session Log
+
+### 2026-06-03 App-Aligned Website Push
+
+- Added the current `shopify-site` theme source as the active website folder.
+- Added `toolcrib-pro-shopify-theme.zip` as the current Shopify upload artifact.
+- Updated the active design notes to match the new app-aligned direction:
+  - Real ToolCrib Pro logo
+  - Gold grid/dark precision background
+  - App typography
+  - Customer-centered outcomes
+  - Detailed feature explanations
+  - Hardware and digital product flow after the app
+- Current screenshots are generated from seeded shop data and include dashboard, card/list views, light/dark mode, CRM, accounting, presetting, machines, metrology, materials, and consumables.
 
 ### 2026-05-24 Technical Type Pass
 
@@ -220,7 +233,7 @@ Notes:
 - Each tab now has a short positioning intro, scan-friendly chips, and three larger grouped cards instead of a wall of small items.
 - The selector uses native radio inputs with labels rather than fake tab ARIA roles, keeping the interaction simple and accessible without extra JavaScript.
 - Expanded consumables inside the tabbed structure so insert pools, cutting tool pools, EDM, grinding, fluids, raw materials, units, transactions, runout dates, spend, vendor history, and reorder context stay visible without overwhelming the page.
-- Revisited the color palette after current SaaS landing-page/design research.
+- Revisited the color palette after current software landing-page/design research.
 - Moved active palette away from copper/orange to graphite + precision blue + operational green, later superseded by app matte steel blue:
   - `#080d14`, `#0b1118`, `#0f1620`, `#111923`, `#172232`, `#192433`
   - `#4da3ff`, `#82c4ff`, `#34d399`, `#e7b84c`

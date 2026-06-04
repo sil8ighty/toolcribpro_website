@@ -1,0 +1,288 @@
+<section class="testimonials" id="testimonials-{{ section.id }}">
+  <div class="testimonials__container">
+    <div class="testimonials__header">
+      <h2 class="testimonials__title">{{ section.settings.title }}</h2>
+      <p class="testimonials__subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+    <div class="testimonials__cards">
+      {% for block in section.blocks %}
+        <div class="testimonials__card" {{ block.shopify_attributes }}>
+          <div class="testimonials__card-stars">
+            {% assign star_count = block.settings.stars | default: 5 %}
+            {% for i in (1..star_count) %}
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" class="testimonials__star">
+                <path d="M9 1.5L11.1 6.1L16.2 6.7L12.5 10.2L13.4 15.3L9 12.9L4.6 15.3L5.5 10.2L1.8 6.7L6.9 6.1L9 1.5Z" fill="#f59e0b" stroke="#f59e0b" stroke-width="1" stroke-linejoin="round"/>
+              </svg>
+            {% endfor %}
+          </div>
+          <blockquote class="testimonials__card-quote">
+            "{{ block.settings.quote }}"
+          </blockquote>
+          <div class="testimonials__card-author">
+            {% if block.settings.avatar != blank %}
+              <img
+                src="{{ block.settings.avatar | image_url: width: 80 }}"
+                alt="{{ block.settings.name }}"
+                class="testimonials__card-avatar"
+                loading="lazy"
+                width="48"
+                height="48"
+              >
+            {% else %}
+              <div class="testimonials__card-avatar testimonials__card-avatar--placeholder">
+                {{ block.settings.name | slice: 0, 1 | upcase }}
+              </div>
+            {% endif %}
+            <div class="testimonials__card-info">
+              <span class="testimonials__card-name">{{ block.settings.name }}</span>
+              <span class="testimonials__card-role">{{ block.settings.role }}, {{ block.settings.company }}</span>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials {
+    padding: 96px 0;
+    background: #ffffff;
+  }
+
+  .testimonials__container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .testimonials__header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .testimonials__title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 16px;
+    letter-spacing: 0;
+  }
+
+  .testimonials__subtitle {
+    font-size: 1.15rem;
+    color: #64748b;
+    margin: 0 auto;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  .testimonials__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  .testimonials__card {
+    background: #f8f9fb;
+    border: 1px solid #e8ecf1;
+    border-radius: 16px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .testimonials__card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
+  .testimonials__card-stars {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 20px;
+  }
+
+  .testimonials__card-quote {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #334155;
+    margin: 0 0 28px;
+    flex: 1;
+    font-style: normal;
+    border: none;
+    padding: 0;
+  }
+
+  .testimonials__card-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-top: 1px solid #e8ecf1;
+    padding-top: 20px;
+  }
+
+  .testimonials__card-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .testimonials__card-avatar--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #246d86 0%, #18212a 100%);
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .testimonials__card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .testimonials__card-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .testimonials__card-role {
+    font-size: 0.82rem;
+    color: #94a3b8;
+  }
+
+  @media (max-width: 960px) {
+    .testimonials__cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .testimonials {
+      padding: 64px 0;
+    }
+
+    .testimonials__container {
+      padding: 0 20px;
+    }
+
+    .testimonials__title {
+      font-size: 1.8rem;
+    }
+
+    .testimonials__cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "section-testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "What Shop Managers Are Saying"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section Subtitle",
+      "default": "Machinists, quality managers, and shop owners share their experience with ToolCrib Pro."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Testimonial quote here."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "John Smith"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role / Title",
+          "default": "Shop Manager"
+        },
+        {
+          "type": "text",
+          "id": "company",
+          "label": "Company",
+          "default": "Precision Parts Co."
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Star Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Avatar Photo"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "We went from losing two hours a day searching for tools to knowing exactly where everything is. ToolCrib Pro paid for itself in the first week. Our guys on the floor actually enjoy using it — and that says a lot for software in a machine shop.",
+            "name": "Mike Rennick",
+            "role": "Shop Floor Manager",
+            "company": "Rennick Precision Manufacturing",
+            "stars": 5
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Calibration tracking alone was worth switching. We used to have a whiteboard with due dates that nobody updated. Now I get alerts a week before anything expires. Our last ISO audit was the smoothest we have ever had — the auditor was genuinely impressed.",
+            "name": "Sarah Chen",
+            "role": "Quality Manager",
+            "company": "Vertex Aerospace Components",
+            "stars": 5
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I run a 12-machine shop and I was drowning in spreadsheets. Quoting jobs took forever because I never knew what tooling I actually had. Now I pull up a job, see every tool assigned, check stock levels, and send the quote — all in about ten minutes.",
+            "name": "Dave Kowalski",
+            "role": "Owner / Lead Machinist",
+            "company": "Kowalski Tool & Die",
+            "stars": 5
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

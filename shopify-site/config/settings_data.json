@@ -1,0 +1,36 @@
+{
+  "current": {
+    "color_primary": "#1e3a5f",
+    "color_accent": "#d4842a",
+    "color_success": "#0d9488",
+    "color_bg_dark": "#0f172a",
+    "color_bg_light": "#f8fafc",
+    "color_text_primary": "#1e293b",
+    "color_text_secondary": "#64748b",
+    "color_text_on_dark": "#f1f5f9",
+    "font_body": "inter_n4",
+    "font_body_size": 16,
+    "font_heading": "inter_n7",
+    "font_heading_weight": "700",
+    "logo_max_width": 160,
+    "social_twitter": "https://x.com/toolcribpro",
+    "social_linkedin": "https://linkedin.com/company/toolcribpro",
+    "social_youtube": "https://youtube.com/@toolcribpro",
+    "social_github": "",
+    "social_facebook": "",
+    "announcement_bar_enabled": false,
+    "announcement_bar_text": "",
+    "announcement_bar_link": "",
+    "announcement_bar_bg": "#d4842a",
+    "announcement_bar_text_color": "#ffffff",
+    "footer_about_text": "<p>ToolCrib Pro is precision manufacturing software for shops that refuse to guess. Tool management, job costing, and inventory — unified.</p>",
+    "footer_show_social": true,
+    "footer_show_newsletter": true,
+    "footer_newsletter_heading": "Stay sharp",
+    "footer_newsletter_subtext": "Manufacturing insights, product updates, and tooling tips. No spam.",
+    "content_for_index": [],
+    "content_for_layout": {
+
+    }
+  }
+}

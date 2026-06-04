@@ -1,0 +1,418 @@
+<section class="hero" id="hero-{{ section.id }}">
+  <div class="hero__background"></div>
+  <div class="hero__container">
+    <div class="hero__content">
+      <div class="hero__eyebrow">{{ section.settings.eyebrow }}</div>
+      <h1 class="hero__headline">{{ section.settings.headline }}</h1>
+      <p class="hero__subheadline">{{ section.settings.subheadline }}</p>
+      <div class="hero__ctas">
+        <a href="{{ section.settings.primary_cta_link }}" class="hero__cta hero__cta--primary">
+          {{ section.settings.primary_cta_text }}
+        </a>
+        <a href="{{ section.settings.secondary_cta_link }}" class="hero__cta hero__cta--secondary">
+          {{ section.settings.secondary_cta_text }}
+        </a>
+      </div>
+      <div class="hero__badges">
+        <div class="hero__badge">
+          <span class="hero__badge-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 10L6 7V13L3 10ZM6 7H14L17 10L14 13H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="hero__badge-text">{{ section.settings.badge_1 }}</span>
+        </div>
+        <div class="hero__badge">
+          <span class="hero__badge-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 2L12.5 7.5L18 8.5L14 12.5L15 18L10 15.5L5 18L6 12.5L2 8.5L7.5 7.5L10 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="hero__badge-text">{{ section.settings.badge_2 }}</span>
+        </div>
+        <div class="hero__badge">
+          <span class="hero__badge-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10 6V10L13 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="hero__badge-text">{{ section.settings.badge_3 }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__screenshot">
+      <div class="hero__browser-frame">
+        <div class="hero__browser-bar">
+          <span class="hero__browser-dot hero__browser-dot--red"></span>
+          <span class="hero__browser-dot hero__browser-dot--yellow"></span>
+          <span class="hero__browser-dot hero__browser-dot--green"></span>
+          <span class="hero__browser-address">ToolCrib Pro</span>
+        </div>
+        <div class="hero__browser-content">
+          {% if section.settings.screenshot != blank %}
+            <img
+              src="{{ section.settings.screenshot | image_url: width: 1400 }}"
+              alt="ToolCrib Pro Dashboard"
+              class="hero__screenshot-img"
+              loading="eager"
+            >
+          {% else %}
+            <img
+              src="{{ 'marketing-dashboard-light.png' | asset_url }}"
+              alt="ToolCrib Pro dashboard showing shop inventory, alerts, machines, and activity"
+              class="hero__screenshot-img"
+              loading="eager"
+            >
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 116px 0 84px;
+    color: #ffffff;
+  }
+
+  .hero__background {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(224, 173, 69, 0.18) 1px, transparent 1px),
+      linear-gradient(rgba(224, 173, 69, 0.18) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(224, 173, 69, 0.08) 1px, transparent 1px),
+      linear-gradient(rgba(224, 173, 69, 0.08) 1px, transparent 1px),
+      linear-gradient(135deg, #0d0d0f 0%, #161719 48%, #18212a 100%);
+    background-size: 88px 88px, 88px 88px, 22px 22px, 22px 22px, auto;
+    z-index: 0;
+  }
+
+  .hero__background::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 58%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(224, 173, 69, 0.72), transparent);
+  }
+
+  .hero__background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(13, 13, 15, 0.9), rgba(13, 13, 15, 0.36) 52%, rgba(13, 13, 15, 0.74));
+  }
+
+  .hero__container {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: #e0ad45;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero__eyebrow::before {
+    content: '';
+    width: 38px;
+    height: 3px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .hero__headline {
+    font-size: clamp(2.55rem, 5vw, 4.85rem);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: 0;
+    margin: 0 0 20px;
+    color: #f0f1f3;
+  }
+
+  .hero__subheadline {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #a1a5aa;
+    margin: 0 0 36px;
+    max-width: 520px;
+  }
+
+  .hero__ctas {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .hero__cta--primary {
+    background: #246d86;
+    color: #ffffff;
+    border: 1px solid rgba(143, 199, 214, 0.44);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 24px rgba(0, 0, 0, 0.22);
+  }
+
+  .hero__cta--primary:hover {
+    background: #2c7f9b;
+    border-color: rgba(143, 199, 214, 0.72);
+    transform: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 30px rgba(0, 0, 0, 0.28);
+  }
+
+  .hero__cta--secondary {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .hero__cta--secondary:hover {
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .hero__badges {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hero__badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(22, 23, 25, 0.78);
+    border: 1px solid rgba(69, 72, 81, 0.85);
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.035);
+    backdrop-filter: blur(4px);
+  }
+
+  .hero__badge-icon {
+    display: flex;
+    align-items: center;
+    color: #e0ad45;
+  }
+
+  .hero__badge-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    white-space: nowrap;
+  }
+
+  .hero__screenshot {
+    position: relative;
+  }
+
+  .hero__browser-frame {
+    background: #161719;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow:
+      0 24px 80px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.035),
+      0 0 0 1px rgba(69, 72, 81, 0.82);
+  }
+
+  .hero__browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #1c1d20;
+    border-bottom: 1px solid rgba(69, 72, 81, 0.72);
+  }
+
+  .hero__browser-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .hero__browser-dot--red { background: #ff5f57; }
+  .hero__browser-dot--yellow { background: #ffbd2e; }
+  .hero__browser-dot--green { background: #28ca41; }
+
+  .hero__browser-address {
+    flex: 1;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #a1a5aa;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-weight: 500;
+  }
+
+  .hero__browser-content {
+    line-height: 0;
+  }
+
+  .hero__screenshot-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+    height: auto;
+    display: block;
+  }
+
+  @media (max-width: 960px) {
+    .hero__container {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .hero__headline {
+      font-size: 2.4rem;
+    }
+
+    .hero__subheadline {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero__ctas {
+      justify-content: center;
+    }
+
+    .hero__badges {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      padding: 70px 0 50px;
+    }
+
+    .hero__container {
+      padding: 0 20px;
+    }
+
+    .hero__headline {
+      font-size: 1.9rem;
+    }
+
+    .hero__ctas {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero__badges {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "section-hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Manufacturing control for busy job shops"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Run your tool crib, jobs, machines, and shop inventory from one control system."
+    },
+    {
+      "type": "textarea",
+      "id": "subheadline",
+      "label": "Subheadline",
+      "default": "ToolCrib Pro is the shop-floor operating layer for tooling, holders, vises, machines, materials, metrology, consumables, job files, quotes, and maintenance. Start with the app, then add scanners, label hardware, setup kits, and digital packs as your system grows."
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_text",
+      "label": "Primary CTA Text",
+      "default": "Start With The Software"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_link",
+      "label": "Primary CTA Link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_text",
+      "label": "Secondary CTA Text",
+      "default": "Shop Hardware Kits"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "Secondary CTA Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "screenshot",
+      "label": "Dashboard Screenshot"
+    },
+    {
+      "type": "text",
+      "id": "badge_1",
+      "label": "Badge 1 Text",
+      "default": "Tools, holders, vises, stock"
+    },
+    {
+      "type": "text",
+      "id": "badge_2",
+      "label": "Badge 2 Text",
+      "default": "Calibration and maintenance alerts"
+    },
+    {
+      "type": "text",
+      "id": "badge_3",
+      "label": "Badge 3 Text",
+      "default": "Barcode-ready shop workflows"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

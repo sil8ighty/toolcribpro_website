@@ -1,0 +1,156 @@
+<section class="cta-banner" id="cta-banner-{{ section.id }}">
+  <div class="cta-banner__background"></div>
+  <div class="cta-banner__container">
+    <h2 class="cta-banner__headline">{{ section.settings.headline }}</h2>
+    <p class="cta-banner__subheadline">{{ section.settings.subheadline }}</p>
+    <a href="{{ section.settings.cta_link }}" class="cta-banner__button">
+      {{ section.settings.cta_text }}
+    </a>
+    <p class="cta-banner__note">{{ section.settings.note }}</p>
+  </div>
+</section>
+
+<style>
+  .cta-banner {
+    position: relative;
+    padding: 88px 0;
+    overflow: hidden;
+  }
+
+  .cta-banner__background {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(224, 173, 69, 0.12) 1px, transparent 1px),
+      linear-gradient(rgba(224, 173, 69, 0.12) 1px, transparent 1px),
+      linear-gradient(135deg, #0d0d0f 0%, #161719 48%, #18212a 100%);
+    background-size: 44px 44px, 44px 44px, auto;
+    z-index: 0;
+  }
+
+  .cta-banner__background::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, transparent, rgba(224, 173, 69, 0.65), transparent);
+    height: 1px;
+    top: 50%;
+    bottom: auto;
+  }
+
+  .cta-banner__container {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 40px;
+    text-align: center;
+  }
+
+  .cta-banner__headline {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 16px;
+    letter-spacing: 0;
+    line-height: 1.15;
+  }
+
+  .cta-banner__subheadline {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0 0 36px;
+    line-height: 1.6;
+  }
+
+  .cta-banner__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 40px;
+    background: #ffffff;
+    color: #18212a;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  .cta-banner__button:hover {
+    transform: none;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+    background: #f1c86b;
+  }
+
+  .cta-banner__note {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 20px 0 0;
+  }
+
+  @media (max-width: 600px) {
+    .cta-banner {
+      padding: 64px 0;
+    }
+
+    .cta-banner__container {
+      padding: 0 20px;
+    }
+
+    .cta-banner__headline {
+      font-size: 1.8rem;
+    }
+
+    .cta-banner__button {
+      padding: 14px 32px;
+      font-size: 1rem;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "CTA Banner",
+  "tag": "section",
+  "class": "section-cta-banner",
+  "settings": [
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Build the system your shop will actually use every day."
+    },
+    {
+      "type": "textarea",
+      "id": "subheadline",
+      "label": "Subheadline",
+      "default": "Start with ToolCrib Pro. Then add scanners, labels, setup packs, templates, and rollout support that make adoption stick on the shop floor."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Button Text",
+      "default": "Start With The Software"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA Button Link"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note Text",
+      "default": "Software-first plans, hardware-ready workflows, and practical implementation support."
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA Banner"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,762 @@
+{%- comment -%}
+  ToolCrib Pro — Features Page
+  Detailed feature breakdown with alternating layout sections
+{%- endcomment -%}
+
+<style>
+  .features-hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    padding: var(--space-32) 0 var(--space-24);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .features-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(212, 132, 42, 0.1) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(13, 148, 136, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .features-hero__title {
+    font-size: var(--font-size-5xl);
+    font-weight: 800;
+    color: var(--text-inverse);
+    margin-bottom: var(--space-6);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+  }
+
+  .features-hero__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-inverse-secondary);
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: var(--line-height-relaxed);
+    position: relative;
+  }
+
+  .features-category {
+    padding: var(--space-24) 0;
+  }
+
+  .features-category:nth-child(even) {
+    background-color: var(--bg-light);
+  }
+
+  .features-category__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: center;
+  }
+
+  .features-category:nth-child(odd) .features-category__inner {
+    direction: ltr;
+  }
+
+  .features-category:nth-child(even) .features-category__inner {
+    direction: rtl;
+  }
+
+  .features-category:nth-child(even) .features-category__content,
+  .features-category:nth-child(even) .features-category__visual {
+    direction: ltr;
+  }
+
+  .features-category__label {
+    font-size: var(--font-size-sm);
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wider);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+    display: block;
+  }
+
+  .features-category__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    margin-bottom: var(--space-6);
+    color: var(--text-primary);
+  }
+
+  .features-category__desc {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--space-8);
+  }
+
+  .features-category__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .features-category__item {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+
+  .features-category__icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-lg);
+    background-color: rgba(30, 58, 95, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+  }
+
+  .features-category__item-title {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+  }
+
+  .features-category__item-desc {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    line-height: var(--line-height-normal);
+    margin-bottom: 0;
+  }
+
+  .features-category__visual {
+    position: relative;
+  }
+
+  .features-category__screenshot {
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  .features-category__screenshot img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .features-cta {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-secondary) 100%);
+    padding: var(--space-24) 0;
+    text-align: center;
+  }
+
+  .features-cta__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    color: var(--text-inverse);
+    margin-bottom: var(--space-6);
+  }
+
+  .features-cta__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-inverse-secondary);
+    margin-bottom: var(--space-8);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .features-cta__actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .features-category__inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .features-category:nth-child(even) .features-category__inner {
+      direction: ltr;
+    }
+
+    .features-hero {
+      padding: var(--space-24) 0 var(--space-16);
+    }
+  }
+</style>
+
+{%- comment -%} ===== HERO ===== {%- endcomment -%}
+<section class="features-hero">
+  <div class="container">
+    <h1 class="features-hero__title">{{ section.settings.hero_title }}</h1>
+    <p class="features-hero__subtitle">{{ section.settings.hero_subtitle }}</p>
+  </div>
+</section>
+
+{%- comment -%} ===== INVENTORY MANAGEMENT ===== {%- endcomment -%}
+<section class="features-category fade-in-section">
+  <div class="container">
+    <div class="features-category__inner">
+      <div class="features-category__content">
+        <span class="features-category__label">{{ section.settings.cat1_label }}</span>
+        <h2 class="features-category__title">{{ section.settings.cat1_title }}</h2>
+        <p class="features-category__desc">{{ section.settings.cat1_desc }}</p>
+        <div class="features-category__list">
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Multi-Category Tool Tracking</div>
+              <p class="features-category__item-desc">Organize cutting tools, hand tools, gages, fixtures, and consumables in dedicated inventories with fields tailored to each type.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Barcode & QR Code Scanning</div>
+              <p class="features-category__item-desc">Scan tools in and out with USB or Bluetooth barcode scanners. Print labels with item numbers, descriptions, and bin locations.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Stock Materials & Consumables</div>
+              <p class="features-category__item-desc">Track bar stock, sheet goods, inserts, and shop supplies with automatic low-stock alerts so you never halt production waiting on materials.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Fast Search & Smart Filters</div>
+              <p class="features-category__item-desc">Find any tool in seconds with full-text search, category filters, location sorting, and custom tag groupings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="features-category__visual">
+        <div class="features-category__screenshot">
+          {%- if section.settings.cat1_image != blank -%}
+            <img
+              src="{{ section.settings.cat1_image | image_url: width: 800 }}"
+              alt="Inventory management screenshot"
+              width="800"
+              height="500"
+              loading="lazy"
+            >
+          {%- else -%}
+            <img
+              src="{{ 'marketing-tools-card-light.png' | asset_url }}"
+              alt="Inventory management screenshot"
+              width="800"
+              height="500"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== JOB & PRODUCTION TRACKING ===== {%- endcomment -%}
+<section class="features-category fade-in-section">
+  <div class="container">
+    <div class="features-category__inner">
+      <div class="features-category__content">
+        <span class="features-category__label">{{ section.settings.cat2_label }}</span>
+        <h2 class="features-category__title">{{ section.settings.cat2_title }}</h2>
+        <p class="features-category__desc">{{ section.settings.cat2_desc }}</p>
+        <div class="features-category__list">
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Job File Management</div>
+              <p class="features-category__item-desc">Attach setup sheets, G-code files, drawings, and photos to each job. Everything your operator needs is one click away.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Machine Utilization Tracking</div>
+              <p class="features-category__item-desc">Log which tools are checked out to which machines and operators. See real-time availability across every work center in the shop.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Production Scheduling</div>
+              <p class="features-category__item-desc">Assign tools to upcoming jobs and see potential conflicts before they become costly delays on the shop floor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="features-category__visual">
+        <div class="features-category__screenshot">
+          {%- if section.settings.cat2_image != blank -%}
+            <img
+              src="{{ section.settings.cat2_image | image_url: width: 800 }}"
+              alt="Job tracking screenshot"
+              width="800"
+              height="500"
+              loading="lazy"
+            >
+          {%- else -%}
+            <img
+              src="{{ 'marketing-jobs-card-light.png' | asset_url }}"
+              alt="Job tracking screenshot"
+              width="800"
+              height="500"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== METROLOGY & QUALITY ===== {%- endcomment -%}
+<section class="features-category fade-in-section">
+  <div class="container">
+    <div class="features-category__inner">
+      <div class="features-category__content">
+        <span class="features-category__label">{{ section.settings.cat3_label }}</span>
+        <h2 class="features-category__title">{{ section.settings.cat3_title }}</h2>
+        <p class="features-category__desc">{{ section.settings.cat3_desc }}</p>
+        <div class="features-category__list">
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Calibration Scheduling</div>
+              <p class="features-category__item-desc">Set calibration intervals for every gage and measuring instrument. Automatic due-date tracking means you never miss a calibration window.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Inspection Records</div>
+              <p class="features-category__item-desc">Record gage R&R results, calibration certificates, and inspection data. Build an audit-ready paper trail without the paper.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Out-of-Tolerance Alerts</div>
+              <p class="features-category__item-desc">Flag tools that fail inspection and automatically quarantine them from checkout until recalibrated or replaced.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Metrology Dashboard</div>
+              <p class="features-category__item-desc">See calibration status across your entire gage inventory at a glance: current, due soon, overdue, and out-of-service instruments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="features-category__visual">
+        <div class="features-category__screenshot">
+          {%- if section.settings.cat3_image != blank -%}
+            <img
+              src="{{ section.settings.cat3_image | image_url: width: 800 }}"
+              alt="Metrology dashboard screenshot"
+              width="800"
+              height="500"
+              loading="lazy"
+            >
+          {%- else -%}
+            <img
+              src="{{ 'marketing-metrology-light.png' | asset_url }}"
+              alt="Metrology dashboard screenshot"
+              width="800"
+              height="500"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== BUSINESS TOOLS ===== {%- endcomment -%}
+<section class="features-category fade-in-section">
+  <div class="container">
+    <div class="features-category__inner">
+      <div class="features-category__content">
+        <span class="features-category__label">{{ section.settings.cat4_label }}</span>
+        <h2 class="features-category__title">{{ section.settings.cat4_title }}</h2>
+        <p class="features-category__desc">{{ section.settings.cat4_desc }}</p>
+        <div class="features-category__list">
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Job Cost Estimating</div>
+              <p class="features-category__item-desc">Build quotes using real tool costs, cycle times, and material prices pulled directly from your inventory. No more guessing on margins.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Reports & Analytics</div>
+              <p class="features-category__item-desc">Spending breakdowns, usage trends, tool life analysis, and inventory valuation reports that help you make data-driven purchasing decisions.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Maintenance Scheduling</div>
+              <p class="features-category__item-desc">Schedule preventive maintenance for machines and tooling. Log service history so you can predict failures before they shut you down.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="features-category__visual">
+        <div class="features-category__screenshot">
+          {%- if section.settings.cat4_image != blank -%}
+            <img
+              src="{{ section.settings.cat4_image | image_url: width: 800 }}"
+              alt="Business tools screenshot"
+              width="800"
+              height="500"
+              loading="lazy"
+            >
+          {%- else -%}
+            <img
+              src="{{ 'marketing-invoices-light.png' | asset_url }}"
+              alt="Business tools screenshot"
+              width="800"
+              height="500"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== CONNECTIVITY & INTEGRATION ===== {%- endcomment -%}
+<section class="features-category fade-in-section">
+  <div class="container">
+    <div class="features-category__inner">
+      <div class="features-category__content">
+        <span class="features-category__label">{{ section.settings.cat5_label }}</span>
+        <h2 class="features-category__title">{{ section.settings.cat5_title }}</h2>
+        <p class="features-category__desc">{{ section.settings.cat5_desc }}</p>
+        <div class="features-category__list">
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Offline-First Desktop App</div>
+              <p class="features-category__item-desc">Runs on your shop floor PCs with no internet required. Your data stays on your machines, not in someone else's cloud.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Peer-to-Peer Sync</div>
+              <p class="features-category__item-desc">Connect multiple workstations across your shop and keep every terminal in sync over your local network. No cloud subscription needed.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Import & Export</div>
+              <p class="features-category__item-desc">Import existing tool data from CSV spreadsheets in minutes. Export any report or inventory list to CSV, PDF, or print-ready formats.</p>
+            </div>
+          </div>
+          <div class="features-category__item">
+            <div class="features-category__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+            </div>
+            <div>
+              <div class="features-category__item-title">Automatic Backups</div>
+              <p class="features-category__item-desc">Scheduled local backups protect your data. Restore to any point in time if anything goes wrong. Your shop's knowledge is safe.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="features-category__visual">
+        <div class="features-category__screenshot">
+          {%- if section.settings.cat5_image != blank -%}
+            <img
+              src="{{ section.settings.cat5_image | image_url: width: 800 }}"
+              alt="Connectivity screenshot"
+              width="800"
+              height="500"
+              loading="lazy"
+            >
+          {%- else -%}
+            <img
+              src="{{ 'dashboard.png' | asset_url }}"
+              alt="Connectivity screenshot"
+              width="800"
+              height="500"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== BOTTOM CTA ===== {%- endcomment -%}
+<section class="features-cta">
+  <div class="container">
+    <h2 class="features-cta__title">{{ section.settings.cta_title }}</h2>
+    <p class="features-cta__subtitle">{{ section.settings.cta_subtitle }}</p>
+    <div class="features-cta__actions">
+      <a href="{{ section.settings.cta_primary_link }}" class="btn btn-accent btn-large">
+        {{ section.settings.cta_primary_text }}
+      </a>
+      <a href="{{ section.settings.cta_secondary_link }}" class="btn btn-ghost btn-large">
+        {{ section.settings.cta_secondary_text }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Features Page",
+  "tag": "section",
+  "class": "section-features-page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero title",
+      "default": "Everything You Need to Run a Modern Tool Crib"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Hero subtitle",
+      "default": "From the first tool check-out to final inspection, ToolCrib Pro gives your shop floor a single source of truth for every cutter, gage, and fixture you own."
+    },
+    {
+      "type": "header",
+      "content": "Inventory Management"
+    },
+    {
+      "type": "text",
+      "id": "cat1_label",
+      "label": "Category label",
+      "default": "Inventory Management"
+    },
+    {
+      "type": "text",
+      "id": "cat1_title",
+      "label": "Category title",
+      "default": "Know Exactly What You Have and Where It Is"
+    },
+    {
+      "type": "textarea",
+      "id": "cat1_desc",
+      "label": "Category description",
+      "default": "Stop wasting hours hunting for that 1/2\" endmill someone borrowed last shift. ToolCrib Pro tracks every tool across every drawer, cabinet, and machine in your shop."
+    },
+    {
+      "type": "image_picker",
+      "id": "cat1_image",
+      "label": "Screenshot image"
+    },
+    {
+      "type": "header",
+      "content": "Job & Production Tracking"
+    },
+    {
+      "type": "text",
+      "id": "cat2_label",
+      "label": "Category label",
+      "default": "Job & Production Tracking"
+    },
+    {
+      "type": "text",
+      "id": "cat2_title",
+      "label": "Category title",
+      "default": "Connect Your Tools to Your Jobs"
+    },
+    {
+      "type": "textarea",
+      "id": "cat2_desc",
+      "label": "Category description",
+      "default": "Link tooling to specific jobs and machines so every operator knows exactly what they need, where to find it, and when it's due back."
+    },
+    {
+      "type": "image_picker",
+      "id": "cat2_image",
+      "label": "Screenshot image"
+    },
+    {
+      "type": "header",
+      "content": "Metrology & Quality"
+    },
+    {
+      "type": "text",
+      "id": "cat3_label",
+      "label": "Category label",
+      "default": "Metrology & Quality"
+    },
+    {
+      "type": "text",
+      "id": "cat3_title",
+      "label": "Category title",
+      "default": "Keep Your Gages Tight and Your Auditors Happy"
+    },
+    {
+      "type": "textarea",
+      "id": "cat3_desc",
+      "label": "Category description",
+      "default": "Calibration tracking that actually works. Schedule intervals, log results, and quarantine out-of-spec instruments before bad parts leave the shop."
+    },
+    {
+      "type": "image_picker",
+      "id": "cat3_image",
+      "label": "Screenshot image"
+    },
+    {
+      "type": "header",
+      "content": "Business Tools"
+    },
+    {
+      "type": "text",
+      "id": "cat4_label",
+      "label": "Category label",
+      "default": "Business Tools"
+    },
+    {
+      "type": "text",
+      "id": "cat4_title",
+      "label": "Category title",
+      "default": "Turn Tooling Data into Smarter Decisions"
+    },
+    {
+      "type": "textarea",
+      "id": "cat4_desc",
+      "label": "Category description",
+      "default": "Estimating, maintenance, and reporting tools that use your real inventory data to help you quote accurately and spend wisely."
+    },
+    {
+      "type": "image_picker",
+      "id": "cat4_image",
+      "label": "Screenshot image"
+    },
+    {
+      "type": "header",
+      "content": "Connectivity & Integration"
+    },
+    {
+      "type": "text",
+      "id": "cat5_label",
+      "label": "Category label",
+      "default": "Connectivity & Integration"
+    },
+    {
+      "type": "text",
+      "id": "cat5_title",
+      "label": "Category title",
+      "default": "Works Where You Work, No Internet Required"
+    },
+    {
+      "type": "textarea",
+      "id": "cat5_desc",
+      "label": "Category description",
+      "default": "Built for real machine shops where Wi-Fi is spotty and uptime is everything. ToolCrib Pro runs locally, syncs across your LAN, and keeps your data under your roof."
+    },
+    {
+      "type": "image_picker",
+      "id": "cat5_image",
+      "label": "Screenshot image"
+    },
+    {
+      "type": "header",
+      "content": "Bottom CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta_title",
+      "label": "CTA title",
+      "default": "See It in Action"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_subtitle",
+      "label": "CTA subtitle",
+      "default": "Download ToolCrib Pro free and see how it fits your shop. No credit card, no time limit on the Starter plan."
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_text",
+      "label": "Primary button text",
+      "default": "Start Your Free Trial"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_text",
+      "label": "Secondary button text",
+      "default": "View Pricing"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_link",
+      "label": "Secondary button link"
+    }
+  ]
+}
+{% endschema %}

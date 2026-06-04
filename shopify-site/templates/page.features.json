@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "features-main": {
+      "type": "page-features",
+      "settings": {}
+    }
+  },
+  "order": [
+    "features-main"
+  ]
+}

@@ -1,0 +1,683 @@
+{%- comment -%}
+  ToolCrib Pro — Downloads Page
+  Free resources: 3D printable tool tags, templates, downloads
+{%- endcomment -%}
+
+<style>
+  .downloads-hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    padding: var(--space-32) 0 var(--space-16);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .downloads-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 60% 20%, rgba(13, 148, 136, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .downloads-hero__title {
+    font-size: var(--font-size-5xl);
+    font-weight: 800;
+    color: var(--text-inverse);
+    margin-bottom: var(--space-4);
+    position: relative;
+  }
+
+  .downloads-hero__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-inverse-secondary);
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: var(--line-height-relaxed);
+    position: relative;
+  }
+
+  /* Download Categories */
+  .downloads-section {
+    padding: var(--space-20) 0;
+  }
+
+  .downloads-section:nth-child(even) {
+    background-color: var(--bg-light);
+  }
+
+  .downloads-section__header {
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+
+  .downloads-section__label {
+    font-size: var(--font-size-sm);
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wider);
+    font-weight: 700;
+    margin-bottom: var(--space-3);
+    display: block;
+  }
+
+  .downloads-section__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    margin-bottom: var(--space-4);
+    color: var(--text-primary);
+  }
+
+  .downloads-section__desc {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: var(--line-height-relaxed);
+  }
+
+  .downloads-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+
+  /* Download Card */
+  .download-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: all var(--transition-base);
+  }
+
+  .download-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .download-card__thumb {
+    aspect-ratio: 16 / 10;
+    background-color: var(--bg-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .download-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .download-card__thumb-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-tertiary);
+    font-size: var(--font-size-sm);
+  }
+
+  .download-card__body {
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .download-card__format {
+    display: inline-block;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-success);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+    margin-bottom: var(--space-2);
+  }
+
+  .download-card__title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .download-card__desc {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    line-height: var(--line-height-normal);
+    margin-bottom: var(--space-5);
+  }
+
+  .download-card__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .download-card__btn {
+    flex: 1;
+  }
+
+  .download-card__size {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    white-space: nowrap;
+  }
+
+  /* Email Gate Modal */
+  .download-gate {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-modal);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .download-gate.is-open {
+    display: flex;
+  }
+
+  .download-gate__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+
+  .download-gate__modal {
+    position: relative;
+    background-color: var(--bg-white);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    max-width: 440px;
+    width: 90%;
+    box-shadow: var(--shadow-2xl);
+  }
+
+  .download-gate__close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-tertiary);
+    transition: background-color var(--transition-fast);
+  }
+
+  .download-gate__close:hover {
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+  }
+
+  .download-gate__title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+
+  .download-gate__desc {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-6);
+    line-height: var(--line-height-normal);
+  }
+
+  .download-gate__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .download-gate__label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .download-gate__input {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+  }
+
+  .download-gate__input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+  }
+
+  .download-gate__submit {
+    width: 100%;
+  }
+
+  .download-gate__privacy {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    margin-top: var(--space-4);
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  /* CTA */
+  .downloads-cta {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-secondary) 100%);
+    padding: var(--space-20) 0;
+    text-align: center;
+  }
+
+  .downloads-cta__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    color: var(--text-inverse);
+    margin-bottom: var(--space-4);
+  }
+
+  .downloads-cta__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-inverse-secondary);
+    margin-bottom: var(--space-8);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media (max-width: 1024px) {
+    .downloads-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .downloads-hero {
+      padding: var(--space-24) 0 var(--space-12);
+    }
+
+    .downloads-grid {
+      grid-template-columns: 1fr;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+  }
+</style>
+
+{%- comment -%} ===== HERO ===== {%- endcomment -%}
+<section class="downloads-hero">
+  <div class="container">
+    <h1 class="downloads-hero__title">{{ section.settings.hero_title }}</h1>
+    <p class="downloads-hero__subtitle">{{ section.settings.hero_subtitle }}</p>
+  </div>
+</section>
+
+{%- comment -%} ===== 3D PRINTABLE TOOL TAGS ===== {%- endcomment -%}
+<section class="downloads-section fade-in-section">
+  <div class="container">
+    <div class="downloads-section__header">
+      <span class="downloads-section__label">3D Printable Models</span>
+      <h2 class="downloads-section__title">Tool Tags You Can Print in Your Shop</h2>
+      <p class="downloads-section__desc">Download STL files for durable tool tags designed to survive coolant, chips, and daily abuse. Print them on any FDM or resin printer.</p>
+    </div>
+    <div class="downloads-grid">
+
+      <div class="download-card fade-in-section">
+        <div class="download-card__thumb">
+          {%- if section.settings.stl1_image != blank -%}
+            <img src="{{ section.settings.stl1_image | image_url: width: 600 }}" alt="Standard tool tag STL" loading="lazy">
+          {%- else -%}
+            <div class="download-card__thumb-placeholder">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              <span>3D Model Preview</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="download-card__body">
+          <span class="download-card__format">STL</span>
+          <h3 class="download-card__title">Standard Tool Tag — Snap-On Style</h3>
+          <p class="download-card__desc">Snaps onto tool shanks 1/4" to 1". Includes a flat face for barcode labels and a slot for zip-tie mounting. Prints without supports.</p>
+          <div class="download-card__actions">
+            <a href="#" class="btn btn-primary btn-small download-card__btn" data-download-gated data-file-url="{{ section.settings.stl1_file }}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download
+            </a>
+            <span class="download-card__size">2.4 MB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="download-card fade-in-section">
+        <div class="download-card__thumb">
+          {%- if section.settings.stl2_image != blank -%}
+            <img src="{{ section.settings.stl2_image | image_url: width: 600 }}" alt="Drawer divider STL" loading="lazy">
+          {%- else -%}
+            <div class="download-card__thumb-placeholder">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              <span>3D Model Preview</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="download-card__body">
+          <span class="download-card__format">STL</span>
+          <h3 class="download-card__title">Drawer Divider with Label Slot</h3>
+          <p class="download-card__desc">Customizable drawer divider that fits most Kennedy and Lista toolbox drawers. Built-in slot for a 1" x 3" label strip. Parametric STEP file included.</p>
+          <div class="download-card__actions">
+            <a href="#" class="btn btn-primary btn-small download-card__btn" data-download-gated data-file-url="{{ section.settings.stl2_file }}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download
+            </a>
+            <span class="download-card__size">3.1 MB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="download-card fade-in-section">
+        <div class="download-card__thumb">
+          {%- if section.settings.stl3_image != blank -%}
+            <img src="{{ section.settings.stl3_image | image_url: width: 600 }}" alt="Hanging tag STL" loading="lazy">
+          {%- else -%}
+            <div class="download-card__thumb-placeholder">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              <span>3D Model Preview</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="download-card__body">
+          <span class="download-card__format">STL</span>
+          <h3 class="download-card__title">Hanging Peg Tag — Heavy Duty</h3>
+          <p class="download-card__desc">Thick-walled tag that hangs from pegboard hooks or shadow board pegs. Large label area accommodates two-line barcode stickers. Designed for shop durability.</p>
+          <div class="download-card__actions">
+            <a href="#" class="btn btn-primary btn-small download-card__btn" data-download-gated data-file-url="{{ section.settings.stl3_file }}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download
+            </a>
+            <span class="download-card__size">1.8 MB</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== TEMPLATES & SPREADSHEETS ===== {%- endcomment -%}
+<section class="downloads-section fade-in-section">
+  <div class="container">
+    <div class="downloads-section__header">
+      <span class="downloads-section__label">Shop Templates</span>
+      <h2 class="downloads-section__title">Spreadsheets and Logs to Get You Started</h2>
+      <p class="downloads-section__desc">Even before you install ToolCrib Pro, these templates help you organize what you have. Compatible with Excel and Google Sheets.</p>
+    </div>
+    <div class="downloads-grid">
+
+      <div class="download-card fade-in-section">
+        <div class="download-card__thumb">
+          {%- if section.settings.tmpl1_image != blank -%}
+            <img src="{{ section.settings.tmpl1_image | image_url: width: 600 }}" alt="Tool inventory spreadsheet" loading="lazy">
+          {%- else -%}
+            <div class="download-card__thumb-placeholder">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              <span>Spreadsheet Preview</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="download-card__body">
+          <span class="download-card__format">XLSX</span>
+          <h3 class="download-card__title">Tool Inventory Starter Spreadsheet</h3>
+          <p class="download-card__desc">Pre-formatted spreadsheet with columns for tool number, description, location, quantity, cost, and vendor. Includes cutting tools, hand tools, and gages tabs. Import-ready for ToolCrib Pro.</p>
+          <div class="download-card__actions">
+            <a href="#" class="btn btn-primary btn-small download-card__btn" data-download-gated data-file-url="{{ section.settings.tmpl1_file }}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download
+            </a>
+            <span class="download-card__size">85 KB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="download-card fade-in-section">
+        <div class="download-card__thumb">
+          {%- if section.settings.tmpl2_image != blank -%}
+            <img src="{{ section.settings.tmpl2_image | image_url: width: 600 }}" alt="Calibration log" loading="lazy">
+          {%- else -%}
+            <div class="download-card__thumb-placeholder">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              <span>Spreadsheet Preview</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="download-card__body">
+          <span class="download-card__format">XLSX</span>
+          <h3 class="download-card__title">Calibration Due-Date Tracker</h3>
+          <p class="download-card__desc">Track gage calibration intervals, last-calibrated dates, and next-due dates. Conditional formatting highlights overdue instruments in red. Great for audit prep.</p>
+          <div class="download-card__actions">
+            <a href="#" class="btn btn-primary btn-small download-card__btn" data-download-gated data-file-url="{{ section.settings.tmpl2_file }}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download
+            </a>
+            <span class="download-card__size">62 KB</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="download-card fade-in-section">
+        <div class="download-card__thumb">
+          {%- if section.settings.tmpl3_image != blank -%}
+            <img src="{{ section.settings.tmpl3_image | image_url: width: 600 }}" alt="Tool checkout sheet" loading="lazy">
+          {%- else -%}
+            <div class="download-card__thumb-placeholder">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+              <span>PDF Preview</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="download-card__body">
+          <span class="download-card__format">PDF</span>
+          <h3 class="download-card__title">Printable Tool Checkout Sheet</h3>
+          <p class="download-card__desc">Print-and-post checkout log for the tool crib window. Columns for date, operator, tool number, machine, and return. Beats the clipboard-and-pen method while you transition to digital.</p>
+          <div class="download-card__actions">
+            <a href="#" class="btn btn-primary btn-small download-card__btn" data-download-gated data-file-url="{{ section.settings.tmpl3_file }}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download
+            </a>
+            <span class="download-card__size">340 KB</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== EMAIL GATE MODAL ===== {%- endcomment -%}
+<div class="download-gate" id="download-gate" aria-hidden="true">
+  <div class="download-gate__overlay" data-gate-close></div>
+  <div class="download-gate__modal" role="dialog" aria-labelledby="gate-title">
+    <button class="download-gate__close" data-gate-close aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+    <h3 class="download-gate__title" id="gate-title">Get Your Free Download</h3>
+    <p class="download-gate__desc">Enter your email to download this resource. We'll also send you occasional manufacturing tips and product updates.</p>
+    <form id="download-gate-form" data-gate-form>
+      <div class="download-gate__field">
+        <label for="gate-email" class="download-gate__label">Email Address</label>
+        <input
+          type="email"
+          id="gate-email"
+          class="download-gate__input"
+          placeholder="you@yourshop.com"
+          required
+          autocomplete="email"
+        >
+      </div>
+      <button type="submit" class="btn btn-accent btn-large download-gate__submit">
+        Download Now
+      </button>
+      <p class="download-gate__privacy">No spam, ever. Unsubscribe anytime.</p>
+    </form>
+  </div>
+</div>
+
+{%- comment -%} ===== BOTTOM CTA ===== {%- endcomment -%}
+<section class="downloads-cta">
+  <div class="container">
+    <h2 class="downloads-cta__title">{{ section.settings.cta_title }}</h2>
+    <p class="downloads-cta__subtitle">{{ section.settings.cta_subtitle }}</p>
+    <a href="{{ section.settings.cta_link }}" class="btn btn-accent btn-large">
+      {{ section.settings.cta_text }}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Downloads Page",
+  "tag": "section",
+  "class": "section-downloads-page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero title",
+      "default": "Free Resources for Your Shop"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Hero subtitle",
+      "default": "3D printable tool tags, inventory templates, and calibration logs — all free, no strings attached."
+    },
+    {
+      "type": "header",
+      "content": "3D Model 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "stl1_image",
+      "label": "Thumbnail image"
+    },
+    {
+      "type": "url",
+      "id": "stl1_file",
+      "label": "File download URL"
+    },
+    {
+      "type": "header",
+      "content": "3D Model 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "stl2_image",
+      "label": "Thumbnail image"
+    },
+    {
+      "type": "url",
+      "id": "stl2_file",
+      "label": "File download URL"
+    },
+    {
+      "type": "header",
+      "content": "3D Model 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "stl3_image",
+      "label": "Thumbnail image"
+    },
+    {
+      "type": "url",
+      "id": "stl3_file",
+      "label": "File download URL"
+    },
+    {
+      "type": "header",
+      "content": "Template 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "tmpl1_image",
+      "label": "Thumbnail image"
+    },
+    {
+      "type": "url",
+      "id": "tmpl1_file",
+      "label": "File download URL"
+    },
+    {
+      "type": "header",
+      "content": "Template 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "tmpl2_image",
+      "label": "Thumbnail image"
+    },
+    {
+      "type": "url",
+      "id": "tmpl2_file",
+      "label": "File download URL"
+    },
+    {
+      "type": "header",
+      "content": "Template 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "tmpl3_image",
+      "label": "Thumbnail image"
+    },
+    {
+      "type": "url",
+      "id": "tmpl3_file",
+      "label": "File download URL"
+    },
+    {
+      "type": "header",
+      "content": "Bottom CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta_title",
+      "label": "CTA title",
+      "default": "Ready for the Full Tool Management System?"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_subtitle",
+      "label": "CTA subtitle",
+      "default": "These templates are a great start. ToolCrib Pro takes it further with real-time tracking, barcode scanning, and shop-wide sync."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA button text",
+      "default": "Try ToolCrib Pro Free"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA button link"
+    }
+  ]
+}
+{% endschema %}

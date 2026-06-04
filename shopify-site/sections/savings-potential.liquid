@@ -1,0 +1,161 @@
+<section class="savings-potential" id="savings-potential">
+  <div class="savings-potential__container">
+    <div class="savings-potential__copy">
+      <span>{{ section.settings.eyebrow }}</span>
+      <h2>{{ section.settings.title }}</h2>
+      <p>{{ section.settings.subtitle }}</p>
+      <div class="savings-potential__formula">
+        <strong>{{ section.settings.formula_label }}</strong>
+        <p>{{ section.settings.formula_text }}</p>
+      </div>
+    </div>
+
+    <div class="savings-potential__cards">
+      {% for block in section.blocks %}
+        <article class="savings-potential__card" {{ block.shopify_attributes }}>
+          <span>{{ block.settings.label }}</span>
+          <strong>{{ block.settings.value }}</strong>
+          <p>{{ block.settings.description }}</p>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .savings-potential {
+    padding: clamp(64px, 8vw, 104px) 0;
+    background:
+      linear-gradient(90deg, rgba(224, 173, 69, 0.1) 1px, transparent 1px),
+      linear-gradient(rgba(224, 173, 69, 0.1) 1px, transparent 1px),
+      #0d0d0f;
+    background-size: 44px 44px, 44px 44px, auto;
+    color: #f0f1f3;
+    position: relative;
+  }
+
+  .savings-potential::before {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(224, 173, 69, 0.7), transparent);
+  }
+
+  .savings-potential__container {
+    position: relative;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 clamp(18px, 4vw, 40px);
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .savings-potential__copy,
+  .savings-potential__card,
+  .savings-potential__formula {
+    background: rgba(22, 23, 25, 0.92);
+    border: 1px solid #303238;
+    border-radius: 18px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.035), 0 22px 44px rgba(0,0,0,0.28);
+  }
+
+  .savings-potential__copy {
+    padding: clamp(22px, 4vw, 34px);
+  }
+
+  .savings-potential__copy > span,
+  .savings-potential__card span {
+    color: #e0ad45;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .savings-potential h2 {
+    margin: 14px 0;
+    color: #f0f1f3;
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: 0;
+  }
+
+  .savings-potential p {
+    color: #a1a5aa;
+    line-height: 1.62;
+  }
+
+  .savings-potential__formula {
+    margin-top: 22px;
+    padding: 18px;
+    border-color: rgba(224, 173, 69, 0.34);
+  }
+
+  .savings-potential__formula strong {
+    color: #f0f1f3;
+  }
+
+  .savings-potential__formula p {
+    margin: 8px 0 0;
+  }
+
+  .savings-potential__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .savings-potential__card {
+    padding: 22px;
+  }
+
+  .savings-potential__card strong {
+    display: block;
+    margin: 12px 0 10px;
+    color: #f0f1f3;
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+    line-height: 1;
+  }
+
+  .savings-potential__card p {
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .savings-potential__container,
+    .savings-potential__cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Savings Potential",
+  "tag": "section",
+  "class": "section-savings-potential",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Savings potential" },
+    { "type": "text", "id": "title", "label": "Title", "default": "ToolCrib Pro does not need a miracle to pay for itself." },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Most shops already lose money through tool searching, emergency purchasing, duplicate stock, missed calibration, and avoidable downtime. The app gives those leaks a place to become visible." },
+    { "type": "text", "id": "formula_label", "label": "Formula Label", "default": "Simple shop-floor math" },
+    { "type": "textarea", "id": "formula_text", "label": "Formula Text", "default": "If five people each lose only 12 minutes a day looking for tools or answers, that is 5 hours a week. At a loaded shop rate, the software can justify itself before inventory savings are even counted." }
+  ],
+  "blocks": [
+    {
+      "type": "metric",
+      "name": "Savings Metric",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Time" },
+        { "type": "text", "id": "value", "label": "Value", "default": "5 hrs/wk" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Explain the savings driver." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Savings Potential" }]
+}
+{% endschema %}

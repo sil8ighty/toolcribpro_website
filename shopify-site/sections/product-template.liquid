@@ -1,0 +1,760 @@
+{%- comment -%}
+  ToolCrib Pro — Product Page Template
+  Image gallery, details, add to cart, specs tabs, related products
+{%- endcomment -%}
+
+<style>
+  .product-main {
+    padding: var(--space-12) 0 var(--space-24);
+  }
+
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  /* Image Gallery */
+  .product-gallery {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-6));
+  }
+
+  .product-gallery__main {
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    margin-bottom: var(--space-4);
+  }
+
+  .product-gallery__main img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: var(--space-4);
+  }
+
+  .product-gallery__thumbs {
+    display: flex;
+    gap: var(--space-3);
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .product-gallery__thumb {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid var(--border-color);
+    transition: border-color var(--transition-fast);
+    background-color: var(--bg-light);
+  }
+
+  .product-gallery__thumb:hover,
+  .product-gallery__thumb.is-active {
+    border-color: var(--color-primary);
+  }
+
+  .product-gallery__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: var(--space-1);
+  }
+
+  /* Product Info */
+  .product-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .product-info__breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--text-tertiary);
+  }
+
+  .product-info__breadcrumb a {
+    color: var(--text-tertiary);
+    text-decoration: none;
+  }
+
+  .product-info__breadcrumb a:hover {
+    color: var(--color-primary);
+  }
+
+  .product-info__vendor {
+    font-size: var(--font-size-sm);
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+    font-weight: 600;
+  }
+
+  .product-info__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: var(--line-height-tight);
+  }
+
+  .product-info__price-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .product-info__price {
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+
+  .product-info__compare-price {
+    font-size: var(--font-size-xl);
+    color: var(--text-tertiary);
+    text-decoration: line-through;
+  }
+
+  .product-info__save-badge {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: var(--text-inverse);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .product-info__desc {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .product-info__desc p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Variant Selector / Subscription Toggle */
+  .product-variants {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .product-variants__label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .product-variants__options {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .product-variants__option {
+    padding: var(--space-3) var(--space-5);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    background: none;
+  }
+
+  .product-variants__option:hover {
+    border-color: var(--color-primary);
+    color: var(--text-primary);
+  }
+
+  .product-variants__option.is-active {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--text-inverse);
+  }
+
+  /* Subscription selector for software products */
+  .product-subscription {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .product-subscription__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-5);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .product-subscription__option:hover {
+    border-color: var(--color-primary-light);
+  }
+
+  .product-subscription__option.is-active {
+    border-color: var(--color-primary);
+    background-color: rgba(30, 58, 95, 0.04);
+  }
+
+  .product-subscription__option-left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .product-subscription__radio {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-primary);
+  }
+
+  .product-subscription__option-name {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .product-subscription__option-price {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .product-subscription__option-badge {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    background-color: var(--color-success);
+    color: var(--text-inverse);
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-full);
+    margin-left: var(--space-2);
+  }
+
+  /* Quantity */
+  .product-quantity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .product-quantity__label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .product-quantity__input {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .product-quantity__btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    transition: background-color var(--transition-fast);
+  }
+
+  .product-quantity__btn:hover {
+    background-color: var(--bg-light);
+  }
+
+  .product-quantity__value {
+    width: 48px;
+    height: 40px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* Add to Cart */
+  .product-add-to-cart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .product-add-to-cart__btn {
+    width: 100%;
+    padding: var(--space-4);
+    font-size: var(--font-size-base);
+  }
+
+  .product-add-to-cart__note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+  }
+
+  /* Tabs */
+  .product-tabs {
+    padding: var(--space-16) 0 var(--space-24);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .product-tabs__nav {
+    display: flex;
+    gap: var(--space-1);
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: var(--space-8);
+  }
+
+  .product-tabs__trigger {
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all var(--transition-fast);
+  }
+
+  .product-tabs__trigger:hover {
+    color: var(--text-primary);
+  }
+
+  .product-tabs__trigger.is-active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+  }
+
+  .product-tabs__panel {
+    display: none;
+  }
+
+  .product-tabs__panel.is-active {
+    display: block;
+  }
+
+  .product-tabs__panel-content {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+
+  .product-tabs__panel-content h3 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .product-tabs__panel-content ul {
+    padding-left: var(--space-5);
+    list-style: disc;
+    margin-bottom: var(--space-4);
+  }
+
+  .product-tabs__panel-content li {
+    margin-bottom: var(--space-2);
+  }
+
+  .product-specs-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .product-specs-table tr {
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .product-specs-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .product-specs-table td {
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--font-size-sm);
+  }
+
+  .product-specs-table td:first-child {
+    font-weight: 600;
+    color: var(--text-primary);
+    width: 200px;
+  }
+
+  .product-specs-table td:last-child {
+    color: var(--text-secondary);
+  }
+
+  /* Related Products */
+  .product-related {
+    padding: var(--space-16) 0 var(--space-24);
+    background-color: var(--bg-light);
+  }
+
+  .product-related__title {
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: var(--space-10);
+  }
+
+  .product-related__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+  }
+
+  @media (max-width: 1024px) {
+    .product-layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .product-gallery {
+      position: static;
+    }
+
+    .product-related__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .product-tabs__nav {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .product-tabs__nav::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .product-related__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+{%- comment -%} ===== MAIN PRODUCT ===== {%- endcomment -%}
+<section class="product-main">
+  <div class="container">
+    <div class="product-layout">
+
+      {%- comment -%} Image Gallery {%- endcomment -%}
+      <div class="product-gallery">
+        <div class="product-gallery__main" data-gallery-main>
+          {%- if product.featured_image -%}
+            <img
+              src="{{ product.featured_image | image_url: width: 1000 }}"
+              alt="{{ product.featured_image.alt | escape }}"
+              width="1000"
+              height="1000"
+              id="product-main-image"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+        {%- if product.images.size > 1 -%}
+          <div class="product-gallery__thumbs">
+            {%- for image in product.images -%}
+              <button
+                class="product-gallery__thumb{% if forloop.first %} is-active{% endif %}"
+                data-gallery-thumb
+                data-image-src="{{ image | image_url: width: 1000 }}"
+                data-image-alt="{{ image.alt | escape }}"
+                aria-label="View image {{ forloop.index }}"
+              >
+                <img
+                  src="{{ image | image_url: width: 160 }}"
+                  alt="{{ image.alt | escape }}"
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                >
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} Product Info {%- endcomment -%}
+      <div class="product-info">
+
+        {%- comment -%} Breadcrumb {%- endcomment -%}
+        <nav class="product-info__breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          {%- if collection -%}
+            <a href="{{ collection.url }}">{{ collection.title }}</a>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          {%- endif -%}
+          <span>{{ product.title }}</span>
+        </nav>
+
+        {%- if product.vendor != blank -%}
+          <div class="product-info__vendor">{{ product.vendor }}</div>
+        {%- endif -%}
+
+        <h1 class="product-info__title">{{ product.title }}</h1>
+
+        <div class="product-info__price-row">
+          <span class="product-info__price" data-product-price>{{ product.selected_or_first_available_variant.price | money }}</span>
+          {%- if product.selected_or_first_available_variant.compare_at_price > product.selected_or_first_available_variant.price -%}
+            <span class="product-info__compare-price">{{ product.selected_or_first_available_variant.compare_at_price | money }}</span>
+            {%- assign savings = product.selected_or_first_available_variant.compare_at_price | minus: product.selected_or_first_available_variant.price | times: 100 | divided_by: product.selected_or_first_available_variant.compare_at_price -%}
+            <span class="product-info__save-badge">Save {{ savings }}%</span>
+          {%- endif -%}
+        </div>
+
+        {%- if product.description != blank -%}
+          <div class="product-info__desc">
+            {{ product.description }}
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} Variant selector or subscription selector {%- endcomment -%}
+        {%- if product.tags contains 'subscription' -%}
+          <div class="product-subscription" data-subscription-selector>
+            {%- for variant in product.variants -%}
+              <label class="product-subscription__option{% if forloop.first %} is-active{% endif %}">
+                <div class="product-subscription__option-left">
+                  <input
+                    type="radio"
+                    name="id"
+                    value="{{ variant.id }}"
+                    class="product-subscription__radio"
+                    {% if forloop.first %}checked{% endif %}
+                    data-subscription-radio
+                  >
+                  <span class="product-subscription__option-name">{{ variant.title }}</span>
+                </div>
+                <div>
+                  <span class="product-subscription__option-price">{{ variant.price | money }}</span>
+                  {%- if variant.title contains 'Yearly' or variant.title contains 'Annual' -%}
+                    <span class="product-subscription__option-badge">Save 20%</span>
+                  {%- endif -%}
+                </div>
+              </label>
+            {%- endfor -%}
+          </div>
+        {%- elsif product.has_only_default_variant == false -%}
+          <div class="product-variants">
+            {%- for option in product.options_with_values -%}
+              <div>
+                <div class="product-variants__label">{{ option.name }}</div>
+                <div class="product-variants__options">
+                  {%- for value in option.values -%}
+                    <button
+                      class="product-variants__option{% if forloop.first %} is-active{% endif %}"
+                      data-variant-option="{{ option.name }}"
+                      data-variant-value="{{ value }}"
+                    >
+                      {{ value }}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} Add to Cart {%- endcomment -%}
+        {%- form 'product', product, id: 'product-form' -%}
+          {%- unless product.tags contains 'subscription' -%}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+            {%- comment -%} Quantity for physical products {%- endcomment -%}
+            <div class="product-quantity">
+              <span class="product-quantity__label">Quantity</span>
+              <div class="product-quantity__input">
+                <button type="button" class="product-quantity__btn" data-quantity-minus aria-label="Decrease quantity">-</button>
+                <input
+                  type="number"
+                  name="quantity"
+                  value="1"
+                  min="1"
+                  class="product-quantity__value"
+                  data-quantity-input
+                  aria-label="Quantity"
+                >
+                <button type="button" class="product-quantity__btn" data-quantity-plus aria-label="Increase quantity">+</button>
+              </div>
+            </div>
+          {%- endunless -%}
+
+          <div class="product-add-to-cart">
+            <button
+              type="submit"
+              class="btn btn-accent btn-large product-add-to-cart__btn"
+              {% unless product.available %}disabled{% endunless %}
+            >
+              {%- if product.available -%}
+                {%- if product.tags contains 'subscription' -%}
+                  Subscribe Now
+                {%- else -%}
+                  Add to Cart
+                {%- endif -%}
+              {%- else -%}
+                Sold Out
+              {%- endif -%}
+            </button>
+            <div class="product-add-to-cart__note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              Secure checkout &bull; Free shipping on orders over $50
+            </div>
+          </div>
+        {%- endform -%}
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== TABS: Features & Specs ===== {%- endcomment -%}
+<section class="product-tabs">
+  <div class="container">
+    <div class="product-tabs__nav" role="tablist">
+      <button class="product-tabs__trigger is-active" data-tab-trigger="description" role="tab" aria-selected="true">Description</button>
+      <button class="product-tabs__trigger" data-tab-trigger="specs" role="tab" aria-selected="false">Specifications</button>
+      <button class="product-tabs__trigger" data-tab-trigger="shipping" role="tab" aria-selected="false">Shipping</button>
+    </div>
+
+    <div class="product-tabs__panel is-active" data-tab-panel="description" role="tabpanel">
+      <div class="product-tabs__panel-content">
+        {%- if product.description != blank -%}
+          {{ product.description }}
+        {%- else -%}
+          <p>Full product description coming soon. Contact us for details on this item.</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="product-tabs__panel" data-tab-panel="specs" role="tabpanel">
+      <div class="product-tabs__panel-content">
+        {%- if product.metafields.custom.specifications != blank -%}
+          {{ product.metafields.custom.specifications | metafield_tag }}
+        {%- else -%}
+          <table class="product-specs-table">
+            {%- if product.vendor != blank -%}
+              <tr><td>Brand</td><td>{{ product.vendor }}</td></tr>
+            {%- endif -%}
+            {%- if product.type != blank -%}
+              <tr><td>Type</td><td>{{ product.type }}</td></tr>
+            {%- endif -%}
+            <tr><td>SKU</td><td>{{ product.selected_or_first_available_variant.sku | default: 'N/A' }}</td></tr>
+            {%- if product.selected_or_first_available_variant.weight > 0 -%}
+              <tr><td>Weight</td><td>{{ product.selected_or_first_available_variant.weight | weight_with_unit }}</td></tr>
+            {%- endif -%}
+            {%- for tag in product.tags -%}
+              {%- if tag contains 'spec:' -%}
+                {%- assign spec_parts = tag | remove: 'spec:' | split: '|' -%}
+                <tr><td>{{ spec_parts[0] }}</td><td>{{ spec_parts[1] }}</td></tr>
+              {%- endif -%}
+            {%- endfor -%}
+          </table>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="product-tabs__panel" data-tab-panel="shipping" role="tabpanel">
+      <div class="product-tabs__panel-content">
+        <h3>Shipping Information</h3>
+        <ul>
+          <li>Free standard shipping on orders over $50 within the continental US.</li>
+          <li>Standard shipping: 3-5 business days.</li>
+          <li>Expedited shipping: 1-2 business days (additional charges apply).</li>
+          <li>Digital products (3D models, software licenses) are delivered instantly via email.</li>
+        </ul>
+        <h3>Returns</h3>
+        <p>We accept returns within 30 days of delivery for physical products in original condition. Digital products are non-refundable. Contact support@toolcribpro.com to initiate a return.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== RELATED PRODUCTS ===== {%- endcomment -%}
+{%- if recommendations.products_count > 0 -%}
+  <section class="product-related">
+    <div class="container">
+      <h2 class="product-related__title">{{ section.settings.related_title }}</h2>
+      <div class="product-related__grid">
+        {%- for rec_product in recommendations.products limit: 4 -%}
+          <a href="{{ rec_product.url }}" class="product-card">
+            <div class="product-card__image">
+              {%- if rec_product.featured_image -%}
+                <img
+                  src="{{ rec_product.featured_image | image_url: width: 400 }}"
+                  alt="{{ rec_product.featured_image.alt | escape }}"
+                  width="400"
+                  height="400"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            <div class="product-card__body">
+              {%- if rec_product.vendor != blank -%}
+                <div class="product-card__vendor">{{ rec_product.vendor }}</div>
+              {%- endif -%}
+              <h3 class="product-card__title">{{ rec_product.title }}</h3>
+              <div class="product-card__price">
+                <span class="product-card__price-current">{{ rec_product.price | money }}</span>
+                {%- if rec_product.compare_at_price > rec_product.price -%}
+                  <span class="product-card__price-compare">{{ rec_product.compare_at_price | money }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product Template",
+  "tag": "section",
+  "class": "section-product-template",
+  "settings": [
+    {
+      "type": "text",
+      "id": "related_title",
+      "label": "Related products title",
+      "default": "You Might Also Need"
+    }
+  ]
+}
+{% endschema %}

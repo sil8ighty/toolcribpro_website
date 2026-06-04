@@ -1,0 +1,85 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "search": "Search",
+    "cart": "Cart",
+    "account": "Account",
+    "loading": "Loading...",
+    "back": "Back",
+    "share": "Share",
+    "copy_link": "Copy link",
+    "link_copied": "Link copied"
+  },
+  "header": {
+    "nav_features": "Features",
+    "nav_pricing": "Pricing",
+    "nav_shop": "Shop",
+    "nav_about": "About",
+    "nav_contact": "Contact",
+    "cta_trial": "Start Free Trial",
+    "menu_open": "Open navigation menu",
+    "menu_close": "Close navigation menu"
+  },
+  "footer": {
+    "col_product": "Product",
+    "link_features": "Features",
+    "link_pricing": "Pricing",
+    "link_download": "Download",
+    "col_company": "Company",
+    "link_about": "About",
+    "link_contact": "Contact",
+    "link_careers": "Careers",
+    "col_resources": "Resources",
+    "link_docs": "Documentation",
+    "link_blog": "Blog",
+    "link_support": "Support",
+    "col_legal": "Legal",
+    "link_privacy": "Privacy Policy",
+    "link_terms": "Terms of Service",
+    "copyright": "All rights reserved.",
+    "newsletter_placeholder": "Enter your email",
+    "newsletter_submit": "Subscribe"
+  },
+  "announcement": {
+    "close": "Close announcement"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "logo": "{{ shop_name }} home",
+    "loading": "Loading",
+    "total_reviews": "total reviews",
+    "star_reviews_info": "{{ rating_value }} out of {{ rating_max }} stars"
+  },
+  "products": {
+    "add_to_cart": "Add to Cart",
+    "sold_out": "Sold Out",
+    "unavailable": "Unavailable",
+    "quantity": "Quantity",
+    "description": "Description",
+    "from_price": "From {{ price }}",
+    "sale": "Sale"
+  },
+  "cart": {
+    "title": "Your Cart",
+    "empty": "Your cart is empty",
+    "continue_shopping": "Continue shopping",
+    "subtotal": "Subtotal",
+    "checkout": "Check Out",
+    "remove": "Remove",
+    "note": "Order notes"
+  },
+  "customer": {
+    "login_title": "Log In",
+    "register_title": "Create Account",
+    "email": "Email",
+    "password": "Password",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "login": "Log In",
+    "register": "Create",
+    "forgot_password": "Forgot your password?",
+    "reset_password": "Reset Password"
+  }
+}

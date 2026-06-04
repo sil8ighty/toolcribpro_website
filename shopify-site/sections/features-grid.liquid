@@ -1,0 +1,281 @@
+<section class="features-grid" id="features-grid-{{ section.id }}">
+  <div class="features-grid__container">
+    <div class="features-grid__header">
+      <h2 class="features-grid__title">{{ section.settings.title }}</h2>
+      <p class="features-grid__subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+    <div class="features-grid__cards">
+      {% for block in section.blocks %}
+        <div class="features-grid__card" {{ block.shopify_attributes }}>
+          <div class="features-grid__card-icon">
+            {% case block.settings.icon %}
+              {% when 'tools' %}
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="8" width="24" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M12 14V18M16 12V20M20 14V18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              {% when 'machines' %}
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="6" width="24" height="20" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="16" cy="16" r="5" stroke="currentColor" stroke-width="2"/>
+                  <path d="M16 11V16L19 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              {% when 'jobs' %}
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 6H24V26H8V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M12 12H20M12 16H20M12 20H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              {% when 'metrology' %}
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="2"/>
+                  <path d="M16 10V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M11 12L16 16L22 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="16" cy="16" r="2" fill="currentColor"/>
+                </svg>
+              {% when 'consumables' %}
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 26V10L12 6H24V26H8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M12 6V10H8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M14 16H22M14 20H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              {% when 'calculator' %}
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="6" y="4" width="20" height="24" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <rect x="10" y="8" width="12" height="6" rx="1" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="12" cy="19" r="1.5" fill="currentColor"/>
+                  <circle cx="16" cy="19" r="1.5" fill="currentColor"/>
+                  <circle cx="20" cy="19" r="1.5" fill="currentColor"/>
+                  <circle cx="12" cy="24" r="1.5" fill="currentColor"/>
+                  <circle cx="16" cy="24" r="1.5" fill="currentColor"/>
+                  <circle cx="20" cy="24" r="1.5" fill="currentColor"/>
+                </svg>
+              {% else %}
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2"/>
+                  <path d="M12 12L20 20M20 12L12 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            {% endcase %}
+          </div>
+          <h3 class="features-grid__card-title">{{ block.settings.title }}</h3>
+          <p class="features-grid__card-description">{{ block.settings.description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features-grid {
+    padding: 96px 0;
+    background: #ffffff;
+  }
+
+  .features-grid__container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .features-grid__header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .features-grid__title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 16px;
+    letter-spacing: 0;
+  }
+
+  .features-grid__subtitle {
+    font-size: 1.15rem;
+    color: #64748b;
+    margin: 0 auto;
+    max-width: 600px;
+    line-height: 1.6;
+  }
+
+  .features-grid__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .features-grid__card {
+    background: #ffffff;
+    border: 1px solid #e8ecf1;
+    border-radius: 12px;
+    padding: 36px 32px;
+    transition: all 0.25s ease;
+  }
+
+  .features-grid__card:hover {
+    border-color: #246d86;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 10px 24px rgba(39, 53, 63, 0.10);
+    transform: none;
+  }
+
+  .features-grid__card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #fff4ee 0%, #ffe8db 100%);
+    border-radius: 12px;
+    color: #246d86;
+    margin-bottom: 20px;
+  }
+
+  .features-grid__card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 12px;
+  }
+
+  .features-grid__card-description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0;
+  }
+
+  @media (max-width: 960px) {
+    .features-grid__cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .features-grid {
+      padding: 64px 0;
+    }
+
+    .features-grid__container {
+      padding: 0 20px;
+    }
+
+    .features-grid__title {
+      font-size: 1.8rem;
+    }
+
+    .features-grid__cards {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Features Grid",
+  "tag": "section",
+  "class": "section-features-grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "One shop workspace for the daily work of a machine shop"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Section Subtitle",
+      "default": "ToolCrib Pro replaces disconnected spreadsheets with a shared operating layer for inventory, jobs, machines, metrology, maintenance, users, reports, and reference data."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "tools",
+          "options": [
+            { "value": "tools", "label": "Tools" },
+            { "value": "machines", "label": "Machines" },
+            { "value": "jobs", "label": "Jobs" },
+            { "value": "metrology", "label": "Metrology" },
+            { "value": "consumables", "label": "Consumables" },
+            { "value": "calculator", "label": "Calculator" }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Feature description goes here."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features Grid",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "tools",
+            "title": "Tooling, holders, and workholding",
+            "description": "Track every end mill, drill, tap, and insert across your entire shop. Scan barcodes, assign locations, and know exactly what you have on hand — no more hunting through drawers."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "machines",
+            "title": "Machine and maintenance control",
+            "description": "Monitor machine status, schedule preventive maintenance, and track tool assignments per machine. Reduce unplanned downtime and keep your spindles turning."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "jobs",
+            "title": "Jobs, estimates, and files",
+            "description": "From quote to completion — link tools, machines, and materials to every job. Track estimates, manage files, and ensure nothing falls through the cracks."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "metrology",
+            "title": "Metrology and calibration",
+            "description": "Never miss a calibration. Track every gauge, micrometer, CMM, and inspection tool with automatic due-date alerts and full calibration history."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "consumables",
+            "title": "Materials and consumable pools",
+            "description": "Manage inserts, coolant, EDM wire, grinding wheels, and abrasives with smart reorder alerts. See burn rates and predict when you'll run out."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "calculator",
+            "title": "Reference tools and calculators",
+            "description": "Built-in calculator with proven cut recipes your entire team can share. Save time dialing in new jobs and ensure consistent results across shifts."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

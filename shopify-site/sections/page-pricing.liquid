@@ -1,0 +1,960 @@
+{%- comment -%}
+  ToolCrib Pro — Pricing Page
+  Three-tier pricing with monthly/yearly toggle, comparison table, and FAQ
+{%- endcomment -%}
+
+<style>
+  .pricing-hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    padding: var(--space-32) 0 var(--space-16);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pricing-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212, 132, 42, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .pricing-hero__title {
+    font-size: var(--font-size-5xl);
+    font-weight: 800;
+    color: var(--text-inverse);
+    margin-bottom: var(--space-4);
+    position: relative;
+  }
+
+  .pricing-hero__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-inverse-secondary);
+    position: relative;
+    margin-bottom: 0;
+  }
+
+  /* Billing Toggle */
+  .pricing-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-8) 0 var(--space-4);
+    position: relative;
+    z-index: 1;
+  }
+
+  .pricing-toggle__label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--text-inverse-secondary);
+    cursor: pointer;
+    transition: color var(--transition-fast);
+  }
+
+  .pricing-toggle__label.is-active {
+    color: var(--text-inverse);
+  }
+
+  .pricing-toggle__switch {
+    position: relative;
+    width: 52px;
+    height: 28px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+    border: none;
+    padding: 0;
+  }
+
+  .pricing-toggle__switch::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    background-color: var(--text-inverse);
+    border-radius: 50%;
+    transition: transform var(--transition-base);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pricing-toggle__switch.is-yearly::after {
+    transform: translateX(24px);
+  }
+
+  .pricing-toggle__switch.is-yearly {
+    background-color: var(--color-accent);
+  }
+
+  .pricing-toggle__badge {
+    background-color: var(--color-success);
+    color: var(--text-inverse);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+    letter-spacing: var(--letter-spacing-wide);
+    text-transform: uppercase;
+  }
+
+  /* Pricing Cards */
+  .pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    padding: var(--space-12) 0 var(--space-24);
+    align-items: start;
+  }
+
+  .pricing-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    position: relative;
+    transition: all var(--transition-base);
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .pricing-card--featured {
+    border-color: var(--color-accent);
+    border-width: 2px;
+    box-shadow: var(--shadow-lg), var(--shadow-glow-accent);
+  }
+
+  .pricing-card__badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-accent);
+    color: var(--text-inverse);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    padding: 0.3rem 1rem;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+    white-space: nowrap;
+  }
+
+  .pricing-card__name {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .pricing-card__desc {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-6);
+    line-height: var(--line-height-normal);
+  }
+
+  .pricing-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
+    margin-bottom: var(--space-2);
+  }
+
+  .pricing-card__amount {
+    font-size: var(--font-size-5xl);
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+
+  .pricing-card__period {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .pricing-card__annual-note {
+    font-size: var(--font-size-xs);
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-6);
+    min-height: 1.2em;
+  }
+
+  .pricing-card__cta {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .pricing-card__features {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .pricing-card__feature {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+  }
+
+  .pricing-card__feature svg {
+    flex-shrink: 0;
+    color: var(--color-success);
+    margin-top: 2px;
+  }
+
+  .pricing-card__divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: var(--space-6) 0;
+    border: none;
+  }
+
+  /* Comparison Table */
+  .pricing-comparison {
+    padding: var(--space-16) 0 var(--space-24);
+    background-color: var(--bg-light);
+  }
+
+  .pricing-comparison__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+
+  .pricing-comparison__table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--bg-white);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .pricing-comparison__table thead th {
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    text-align: center;
+    background-color: var(--color-primary);
+    color: var(--text-inverse);
+    border-bottom: 2px solid var(--color-primary-dark);
+  }
+
+  .pricing-comparison__table thead th:first-child {
+    text-align: left;
+  }
+
+  .pricing-comparison__table tbody td {
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--font-size-sm);
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+  }
+
+  .pricing-comparison__table tbody td:first-child {
+    text-align: left;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  .pricing-comparison__table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .pricing-comparison__table .table-check {
+    color: var(--color-success);
+    font-weight: 700;
+  }
+
+  .pricing-comparison__table .table-dash {
+    color: var(--text-tertiary);
+  }
+
+  .pricing-comparison__table .table-category {
+    background-color: var(--bg-light);
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+  }
+
+  .pricing-comparison__table .table-category td {
+    padding: var(--space-3) var(--space-6);
+    text-align: left;
+  }
+
+  /* FAQ Section */
+  .pricing-faq {
+    padding: var(--space-24) 0;
+  }
+
+  .pricing-faq__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+
+  .pricing-faq__list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .pricing-faq__item {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow var(--transition-base);
+  }
+
+  .pricing-faq__item:hover {
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pricing-faq__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--space-5) var(--space-6);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--text-primary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    gap: var(--space-4);
+  }
+
+  .pricing-faq__question svg {
+    flex-shrink: 0;
+    transition: transform var(--transition-base);
+  }
+
+  .pricing-faq__item.is-open .pricing-faq__question svg {
+    transform: rotate(180deg);
+  }
+
+  .pricing-faq__answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-slow), padding var(--transition-slow);
+  }
+
+  .pricing-faq__item.is-open .pricing-faq__answer {
+    max-height: 500px;
+  }
+
+  .pricing-faq__answer-inner {
+    padding: 0 var(--space-6) var(--space-6);
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+
+  /* Bottom CTA */
+  .pricing-bottom-cta {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-secondary) 100%);
+    padding: var(--space-20) 0;
+    text-align: center;
+  }
+
+  .pricing-bottom-cta__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    color: var(--text-inverse);
+    margin-bottom: var(--space-4);
+  }
+
+  .pricing-bottom-cta__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-inverse-secondary);
+    margin-bottom: var(--space-8);
+  }
+
+  @media (max-width: 1024px) {
+    .pricing-cards {
+      grid-template-columns: 1fr;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .pricing-comparison__table {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .pricing-hero {
+      padding: var(--space-24) 0 var(--space-12);
+    }
+  }
+</style>
+
+{%- comment -%} ===== HERO ===== {%- endcomment -%}
+<section class="pricing-hero">
+  <div class="container">
+    <h1 class="pricing-hero__title">{{ section.settings.hero_title }}</h1>
+    <p class="pricing-hero__subtitle">{{ section.settings.hero_subtitle }}</p>
+
+    <div class="pricing-toggle">
+      <span class="pricing-toggle__label is-active" data-pricing-label="monthly">Monthly</span>
+      <button class="pricing-toggle__switch" data-pricing-toggle aria-label="Toggle annual billing"></button>
+      <span class="pricing-toggle__label" data-pricing-label="yearly">Yearly</span>
+      <span class="pricing-toggle__badge">Save 20%</span>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== PRICING CARDS ===== {%- endcomment -%}
+<section class="section">
+  <div class="container">
+    <div class="pricing-cards">
+
+      {%- comment -%} Starter — Free {%- endcomment -%}
+      <div class="pricing-card">
+        <div class="pricing-card__name">{{ section.settings.tier1_name }}</div>
+        <p class="pricing-card__desc">{{ section.settings.tier1_desc }}</p>
+        <div class="pricing-card__price">
+          <span class="pricing-card__amount">Free</span>
+        </div>
+        <p class="pricing-card__annual-note">Free forever, no credit card required</p>
+        <a href="{{ section.settings.tier1_link }}" class="btn btn-secondary btn-large pricing-card__cta">
+          {{ section.settings.tier1_cta }}
+        </a>
+        <hr class="pricing-card__divider">
+        <div class="pricing-card__features">
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>1 workstation</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Up to 100 tools</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Basic cutting tool inventory</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Barcode scanning</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Manual backup & restore</span>
+          </div>
+        </div>
+      </div>
+
+      {%- comment -%} Professional — Featured {%- endcomment -%}
+      <div class="pricing-card pricing-card--featured">
+        <div class="pricing-card__badge">Most Popular</div>
+        <div class="pricing-card__name">{{ section.settings.tier2_name }}</div>
+        <p class="pricing-card__desc">{{ section.settings.tier2_desc }}</p>
+        <div class="pricing-card__price">
+          <span class="pricing-card__amount" data-price-monthly="49" data-price-yearly="39">$49</span>
+          <span class="pricing-card__period" data-period>/mo</span>
+        </div>
+        <p class="pricing-card__annual-note" data-annual-note>
+          <span data-note-monthly>&nbsp;</span>
+          <span data-note-yearly style="display:none;">$470 billed annually</span>
+        </p>
+        <a href="{{ section.settings.tier2_link }}" class="btn btn-accent btn-large pricing-card__cta">
+          {{ section.settings.tier2_cta }}
+        </a>
+        <hr class="pricing-card__divider">
+        <div class="pricing-card__features">
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Up to 5 workstations</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Unlimited tools</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>All inventory types (cutting, hand, gages, fixtures, consumables)</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Peer-to-peer sync across your LAN</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Job tracking & file management</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Maintenance scheduling</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Job cost estimating</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Reports & analytics</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Email support</span>
+          </div>
+        </div>
+      </div>
+
+      {%- comment -%} Enterprise {%- endcomment -%}
+      <div class="pricing-card">
+        <div class="pricing-card__name">{{ section.settings.tier3_name }}</div>
+        <p class="pricing-card__desc">{{ section.settings.tier3_desc }}</p>
+        <div class="pricing-card__price">
+          <span class="pricing-card__amount" data-price-monthly="99" data-price-yearly="79">$99</span>
+          <span class="pricing-card__period" data-period>/mo</span>
+        </div>
+        <p class="pricing-card__annual-note" data-annual-note>
+          <span data-note-monthly>&nbsp;</span>
+          <span data-note-yearly style="display:none;">$950 billed annually</span>
+        </p>
+        <a href="{{ section.settings.tier3_link }}" class="btn btn-primary btn-large pricing-card__cta">
+          {{ section.settings.tier3_cta }}
+        </a>
+        <hr class="pricing-card__divider">
+        <div class="pricing-card__features">
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Unlimited workstations</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Unlimited tools & storage</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Everything in Professional</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Priority support with dedicated rep</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>API access for custom integrations</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Custom integrations with your ERP/MES</span>
+          </div>
+          <div class="pricing-card__feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Dedicated onboarding & data migration</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== COMPARISON TABLE ===== {%- endcomment -%}
+<section class="pricing-comparison">
+  <div class="container">
+    <h2 class="pricing-comparison__title">Compare Plans Side by Side</h2>
+    <table class="pricing-comparison__table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Starter</th>
+          <th>Professional</th>
+          <th>Enterprise</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="table-category"><td colspan="4">Inventory</td></tr>
+        <tr>
+          <td>Tool limit</td>
+          <td>100</td>
+          <td>Unlimited</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr>
+          <td>Cutting tools</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>Hand tools, gages, fixtures</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>Stock materials & consumables</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>Barcode & QR scanning</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr class="table-category"><td colspan="4">Workstations & Sync</td></tr>
+        <tr>
+          <td>Workstations</td>
+          <td>1</td>
+          <td>5</td>
+          <td>Unlimited</td>
+        </tr>
+        <tr>
+          <td>Peer-to-peer sync</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr class="table-category"><td colspan="4">Production</td></tr>
+        <tr>
+          <td>Job tracking & file management</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>Machine utilization logging</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>Maintenance scheduling</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr class="table-category"><td colspan="4">Metrology & Quality</td></tr>
+        <tr>
+          <td>Calibration tracking</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>Inspection records</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr class="table-category"><td colspan="4">Business Tools</td></tr>
+        <tr>
+          <td>Job cost estimating</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>Reports & analytics</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>CSV/PDF export</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr class="table-category"><td colspan="4">Support & Integration</td></tr>
+        <tr>
+          <td>Community support</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>Email support</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>Priority support</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>API access</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>Custom integrations</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+        <tr>
+          <td>Dedicated onboarding</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-dash">&mdash;</td>
+          <td class="table-check">&#10003;</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{%- comment -%} ===== FAQ ===== {%- endcomment -%}
+<section class="pricing-faq">
+  <div class="container">
+    <h2 class="pricing-faq__title">Frequently Asked Questions</h2>
+    <div class="pricing-faq__list">
+
+      <div class="pricing-faq__item" data-faq-item>
+        <button class="pricing-faq__question" data-faq-trigger aria-expanded="false">
+          How does billing work?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="pricing-faq__answer" aria-hidden="true">
+          <div class="pricing-faq__answer-inner">
+            Subscriptions are billed through this store. Monthly plans charge on the same date each month. Annual plans charge once per year and save you 20% compared to monthly billing. You can switch between monthly and annual at any time from your account dashboard.
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-faq__item" data-faq-item>
+        <button class="pricing-faq__question" data-faq-trigger aria-expanded="false">
+          Is there a free trial for paid plans?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="pricing-faq__answer" aria-hidden="true">
+          <div class="pricing-faq__answer-inner">
+            Yes. Every paid plan comes with a 14-day free trial. You get full access to all features during the trial period with no credit card required to start. If you decide ToolCrib Pro isn't right for your shop, simply don't subscribe and your Starter plan continues working as usual.
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-faq__item" data-faq-item>
+        <button class="pricing-faq__question" data-faq-trigger aria-expanded="false">
+          Can I cancel anytime?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="pricing-faq__answer" aria-hidden="true">
+          <div class="pricing-faq__answer-inner">
+            Absolutely. There are no contracts and no cancellation fees. Cancel from your account dashboard and you'll retain access through the end of your current billing period. After that, your account automatically reverts to the Starter plan and your data stays intact.
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-faq__item" data-faq-item>
+        <button class="pricing-faq__question" data-faq-trigger aria-expanded="false">
+          Who owns my data?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="pricing-faq__answer" aria-hidden="true">
+          <div class="pricing-faq__answer-inner">
+            You do. ToolCrib Pro stores everything locally on your machines. We never upload your tool data, job files, or business information to any external server. You can export your complete database at any time. Your shop data is yours, period.
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-faq__item" data-faq-item>
+        <button class="pricing-faq__question" data-faq-trigger aria-expanded="false">
+          How do updates work?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="pricing-faq__answer" aria-hidden="true">
+          <div class="pricing-faq__answer-inner">
+            All plans include free software updates. When a new version is available, ToolCrib Pro notifies you and you choose when to install. Updates never happen automatically during production hours. Paid plans get early access to new features before they roll out to the Starter tier.
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-faq__item" data-faq-item>
+        <button class="pricing-faq__question" data-faq-trigger aria-expanded="false">
+          What happens if I exceed the tool or workstation limit?
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="pricing-faq__answer" aria-hidden="true">
+          <div class="pricing-faq__answer-inner">
+            Your existing data is never deleted or locked. If you hit the limit on the Starter plan, you simply won't be able to add new tools until you either upgrade or remove unused entries. We'll give you a heads-up as you approach the limit so there are no surprises.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== BOTTOM CTA ===== {%- endcomment -%}
+<section class="pricing-bottom-cta">
+  <div class="container">
+    <h2 class="pricing-bottom-cta__title">{{ section.settings.bottom_cta_title }}</h2>
+    <p class="pricing-bottom-cta__subtitle">{{ section.settings.bottom_cta_subtitle }}</p>
+    <a href="{{ section.settings.bottom_cta_link }}" class="btn btn-accent btn-large">
+      {{ section.settings.bottom_cta_text }}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pricing Page",
+  "tag": "section",
+  "class": "section-pricing-page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Title",
+      "default": "Simple, Transparent Pricing"
+    },
+    {
+      "type": "text",
+      "id": "hero_subtitle",
+      "label": "Subtitle",
+      "default": "Start free. Upgrade when you're ready."
+    },
+    {
+      "type": "header",
+      "content": "Starter Tier"
+    },
+    {
+      "type": "text",
+      "id": "tier1_name",
+      "label": "Tier name",
+      "default": "Starter"
+    },
+    {
+      "type": "textarea",
+      "id": "tier1_desc",
+      "label": "Tier description",
+      "default": "Perfect for small shops getting organized. Track your most-used cutting tools for free."
+    },
+    {
+      "type": "text",
+      "id": "tier1_cta",
+      "label": "CTA text",
+      "default": "Download Free"
+    },
+    {
+      "type": "url",
+      "id": "tier1_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Professional Tier"
+    },
+    {
+      "type": "text",
+      "id": "tier2_name",
+      "label": "Tier name",
+      "default": "Professional"
+    },
+    {
+      "type": "textarea",
+      "id": "tier2_desc",
+      "label": "Tier description",
+      "default": "The complete tool management system for serious production shops. Everything you need, nothing you don't."
+    },
+    {
+      "type": "text",
+      "id": "tier2_cta",
+      "label": "CTA text",
+      "default": "Start Free Trial"
+    },
+    {
+      "type": "url",
+      "id": "tier2_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Enterprise Tier"
+    },
+    {
+      "type": "text",
+      "id": "tier3_name",
+      "label": "Tier name",
+      "default": "Enterprise"
+    },
+    {
+      "type": "textarea",
+      "id": "tier3_desc",
+      "label": "Tier description",
+      "default": "For multi-department shops that need unlimited scale, deep integrations, and white-glove support."
+    },
+    {
+      "type": "text",
+      "id": "tier3_cta",
+      "label": "CTA text",
+      "default": "Contact Sales"
+    },
+    {
+      "type": "url",
+      "id": "tier3_link",
+      "label": "CTA link"
+    },
+    {
+      "type": "header",
+      "content": "Bottom CTA"
+    },
+    {
+      "type": "text",
+      "id": "bottom_cta_title",
+      "label": "CTA title",
+      "default": "Ready to Get Your Tool Crib Under Control?"
+    },
+    {
+      "type": "text",
+      "id": "bottom_cta_subtitle",
+      "label": "CTA subtitle",
+      "default": "Download ToolCrib Pro today. Free Starter plan, no credit card, no strings."
+    },
+    {
+      "type": "text",
+      "id": "bottom_cta_text",
+      "label": "CTA button text",
+      "default": "Get Started Free"
+    },
+    {
+      "type": "url",
+      "id": "bottom_cta_link",
+      "label": "CTA button link"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,374 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" dir="{{ request.locale.direction | default: 'ltr' }}">
+<head>
+  {%- render 'head-meta' -%}
+
+  {{ content_for_header }}
+
+  {%- comment -%} Font declarations {%- endcomment -%}
+  <style>
+    {{ settings.font_body | font_face: font_display: 'swap' }}
+    {{ settings.font_heading | font_face: font_display: 'swap' }}
+  </style>
+
+  {%- comment -%} CSS custom properties from theme settings {%- endcomment -%}
+  <style>
+    :root {
+      --color-primary: {{ settings.color_primary }};
+      --color-accent: {{ settings.color_accent }};
+      --color-success: {{ settings.color_success }};
+      --color-bg-dark: {{ settings.color_bg_dark }};
+      --color-bg-light: {{ settings.color_bg_light }};
+      --color-text-primary: {{ settings.color_text_primary }};
+      --color-text-secondary: {{ settings.color_text_secondary }};
+      --color-text-on-dark: {{ settings.color_text_on_dark }};
+
+      --font-body: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
+      --font-heading: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
+      --font-heading-weight: {{ settings.font_heading_weight }};
+      --font-body-size: {{ settings.font_body_size }}px;
+
+      --header-height: 72px;
+      --container-max: 1280px;
+      --container-padding: 1.5rem;
+    }
+  </style>
+
+  {{ 'main.css' | asset_url | stylesheet_tag }}
+
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+</head>
+
+<body class="template-{{ template.name }}{% if template.suffix %} template-{{ template.name }}--{{ template.suffix }}{% endif %}">
+  <a class="skip-link visually-hidden" href="#main-content">
+    {{ 'general.skip_to_content' | t }}
+  </a>
+
+  {%- comment -%} ===== ANNOUNCEMENT BAR ===== {%- endcomment -%}
+  {%- if settings.announcement_bar_enabled and settings.announcement_bar_text != blank -%}
+    <div class="announcement-bar" style="background-color: {{ settings.announcement_bar_bg }}; color: {{ settings.announcement_bar_text_color }};" role="region" aria-label="{{ 'announcement.close' | t }}">
+      <div class="announcement-bar__inner container">
+        {%- if settings.announcement_bar_link != blank -%}
+          <a href="{{ settings.announcement_bar_link }}" class="announcement-bar__link">
+            {{ settings.announcement_bar_text }}
+          </a>
+        {%- else -%}
+          <p class="announcement-bar__text">{{ settings.announcement_bar_text }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ===== SITE HEADER ===== {%- endcomment -%}
+  <header class="site-header" id="site-header" role="banner">
+    <div class="site-header__inner container">
+
+      {%- comment -%} Logo {%- endcomment -%}
+      <div class="site-header__logo">
+        <a href="/" class="site-header__logo-link" aria-label="{{ 'accessibility.logo' | t: shop_name: shop.name }}">
+          {%- if settings.logo != blank -%}
+            <img
+              src="{{ settings.logo | image_url: width: settings.logo_max_width | times: 2 }}"
+              srcset="{{ settings.logo | image_url: width: settings.logo_max_width }} 1x, {{ settings.logo | image_url: width: settings.logo_max_width | times: 2 }} 2x"
+              alt="{{ shop.name }}"
+              width="{{ settings.logo_max_width }}"
+              height="{{ settings.logo_max_width | divided_by: settings.logo.aspect_ratio }}"
+              loading="eager"
+              style="max-width: {{ settings.logo_max_width }}px;"
+            >
+          {%- else -%}
+            <img
+              src="{{ 'toolcrib-pro-logo-dark.svg' | asset_url }}"
+              alt="ToolCrib Pro"
+              class="site-header__logo-fallback"
+              width="174"
+              height="36"
+              loading="eager"
+            >
+          {%- endif -%}
+        </a>
+      </div>
+
+      {%- comment -%} Desktop navigation {%- endcomment -%}
+      <nav class="site-header__nav" aria-label="Main navigation">
+        <ul class="site-header__nav-list" role="list">
+          <li class="site-header__nav-item">
+            <a href="/pages/features" class="site-header__nav-link">{{ 'header.nav_features' | t }}</a>
+          </li>
+          <li class="site-header__nav-item">
+            <a href="/pages/pricing" class="site-header__nav-link">{{ 'header.nav_pricing' | t }}</a>
+          </li>
+          <li class="site-header__nav-item">
+            <a href="/collections/all" class="site-header__nav-link">{{ 'header.nav_shop' | t }}</a>
+          </li>
+          <li class="site-header__nav-item">
+            <a href="/pages/about" class="site-header__nav-link">{{ 'header.nav_about' | t }}</a>
+          </li>
+          <li class="site-header__nav-item">
+            <a href="/pages/contact" class="site-header__nav-link">{{ 'header.nav_contact' | t }}</a>
+          </li>
+        </ul>
+      </nav>
+
+      {%- comment -%} Header actions {%- endcomment -%}
+      <div class="site-header__actions">
+        <a href="/cart" class="site-header__cart" aria-label="{{ 'general.cart' | t }}">
+          {%- render 'icon-svg', icon: 'cart', size: 22 -%}
+          {%- if cart.item_count > 0 -%}
+            <span class="site-header__cart-count">{{ cart.item_count }}</span>
+          {%- endif -%}
+        </a>
+
+        <a href="/pages/trial" class="site-header__cta btn btn--accent">
+          {{ 'header.cta_trial' | t }}
+        </a>
+
+        {%- comment -%} Mobile menu toggle {%- endcomment -%}
+        <button
+          class="site-header__menu-toggle"
+          aria-label="{{ 'header.menu_open' | t }}"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-menu-toggle
+        >
+          <span class="site-header__menu-icon site-header__menu-icon--open">
+            {%- render 'icon-svg', icon: 'menu', size: 24 -%}
+          </span>
+          <span class="site-header__menu-icon site-header__menu-icon--close">
+            {%- render 'icon-svg', icon: 'close', size: 24 -%}
+          </span>
+        </button>
+      </div>
+    </div>
+
+    {%- comment -%} Mobile navigation drawer {%- endcomment -%}
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="mobile-menu__inner">
+        <nav class="mobile-menu__nav" aria-label="Mobile navigation">
+          <ul class="mobile-menu__list" role="list">
+            <li class="mobile-menu__item">
+              <a href="/pages/features" class="mobile-menu__link">{{ 'header.nav_features' | t }}</a>
+            </li>
+            <li class="mobile-menu__item">
+              <a href="/pages/pricing" class="mobile-menu__link">{{ 'header.nav_pricing' | t }}</a>
+            </li>
+            <li class="mobile-menu__item">
+              <a href="/collections/all" class="mobile-menu__link">{{ 'header.nav_shop' | t }}</a>
+            </li>
+            <li class="mobile-menu__item">
+              <a href="/pages/about" class="mobile-menu__link">{{ 'header.nav_about' | t }}</a>
+            </li>
+            <li class="mobile-menu__item">
+              <a href="/pages/contact" class="mobile-menu__link">{{ 'header.nav_contact' | t }}</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="mobile-menu__cta">
+          <a href="/pages/trial" class="btn btn--accent btn--full">{{ 'header.cta_trial' | t }}</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {%- comment -%} ===== MAIN CONTENT ===== {%- endcomment -%}
+  <main id="main-content" class="site-main" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {%- comment -%} ===== SITE FOOTER ===== {%- endcomment -%}
+  <footer class="site-footer" role="contentinfo">
+    <div class="site-footer__inner container">
+
+      {%- comment -%} Footer top: brand + columns {%- endcomment -%}
+      <div class="site-footer__top">
+
+        {%- comment -%} Brand column {%- endcomment -%}
+        <div class="site-footer__brand">
+          <a href="/" class="site-footer__logo-link" aria-label="{{ shop.name }}">
+            {%- if settings.logo != blank -%}
+              <img
+                src="{{ settings.logo | image_url: width: 140 }}"
+                alt="{{ shop.name }}"
+                width="140"
+                loading="lazy"
+              >
+            {%- else -%}
+              <img
+                src="{{ 'toolcrib-pro-logo-dark.svg' | asset_url }}"
+                alt="ToolCrib Pro"
+                class="site-footer__logo-fallback"
+                width="174"
+                height="36"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </a>
+          {%- if settings.footer_about_text != blank -%}
+            <div class="site-footer__about">{{ settings.footer_about_text }}</div>
+          {%- endif -%}
+
+          {%- if settings.footer_show_social -%}
+            <div class="site-footer__social">
+              {%- if settings.social_twitter != blank -%}
+                <a href="{{ settings.social_twitter }}" class="site-footer__social-link" aria-label="X (Twitter)" rel="noopener noreferrer" target="_blank">
+                  {%- render 'icon-svg', icon: 'twitter', size: 20 -%}
+                </a>
+              {%- endif -%}
+              {%- if settings.social_linkedin != blank -%}
+                <a href="{{ settings.social_linkedin }}" class="site-footer__social-link" aria-label="LinkedIn" rel="noopener noreferrer" target="_blank">
+                  {%- render 'icon-svg', icon: 'linkedin', size: 20 -%}
+                </a>
+              {%- endif -%}
+              {%- if settings.social_youtube != blank -%}
+                <a href="{{ settings.social_youtube }}" class="site-footer__social-link" aria-label="YouTube" rel="noopener noreferrer" target="_blank">
+                  {%- render 'icon-svg', icon: 'youtube', size: 20 -%}
+                </a>
+              {%- endif -%}
+              {%- if settings.social_github != blank -%}
+                <a href="{{ settings.social_github }}" class="site-footer__social-link" aria-label="GitHub" rel="noopener noreferrer" target="_blank">
+                  {%- render 'icon-svg', icon: 'github', size: 20 -%}
+                </a>
+              {%- endif -%}
+              {%- if settings.social_facebook != blank -%}
+                <a href="{{ settings.social_facebook }}" class="site-footer__social-link" aria-label="Facebook" rel="noopener noreferrer" target="_blank">
+                  {%- render 'icon-svg', icon: 'facebook', size: 20 -%}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} Link columns {%- endcomment -%}
+        <div class="site-footer__columns">
+
+          {%- comment -%} Product column {%- endcomment -%}
+          <div class="site-footer__column">
+            <h3 class="site-footer__column-heading">{{ 'footer.col_product' | t }}</h3>
+            <ul class="site-footer__column-list" role="list">
+              <li><a href="/pages/features">{{ 'footer.link_features' | t }}</a></li>
+              <li><a href="/pages/pricing">{{ 'footer.link_pricing' | t }}</a></li>
+              <li><a href="/pages/download">{{ 'footer.link_download' | t }}</a></li>
+            </ul>
+          </div>
+
+          {%- comment -%} Company column {%- endcomment -%}
+          <div class="site-footer__column">
+            <h3 class="site-footer__column-heading">{{ 'footer.col_company' | t }}</h3>
+            <ul class="site-footer__column-list" role="list">
+              <li><a href="/pages/about">{{ 'footer.link_about' | t }}</a></li>
+              <li><a href="/pages/contact">{{ 'footer.link_contact' | t }}</a></li>
+              <li><a href="/pages/careers">{{ 'footer.link_careers' | t }}</a></li>
+            </ul>
+          </div>
+
+          {%- comment -%} Resources column {%- endcomment -%}
+          <div class="site-footer__column">
+            <h3 class="site-footer__column-heading">{{ 'footer.col_resources' | t }}</h3>
+            <ul class="site-footer__column-list" role="list">
+              <li><a href="/pages/docs">{{ 'footer.link_docs' | t }}</a></li>
+              <li><a href="/blogs/news">{{ 'footer.link_blog' | t }}</a></li>
+              <li><a href="/pages/support">{{ 'footer.link_support' | t }}</a></li>
+            </ul>
+          </div>
+
+          {%- comment -%} Legal column {%- endcomment -%}
+          <div class="site-footer__column">
+            <h3 class="site-footer__column-heading">{{ 'footer.col_legal' | t }}</h3>
+            <ul class="site-footer__column-list" role="list">
+              <li><a href="/policies/privacy-policy">{{ 'footer.link_privacy' | t }}</a></li>
+              <li><a href="/policies/terms-of-service">{{ 'footer.link_terms' | t }}</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      {%- comment -%} Newsletter signup {%- endcomment -%}
+      {%- if settings.footer_show_newsletter -%}
+        <div class="site-footer__newsletter">
+          <div class="site-footer__newsletter-content">
+            {%- if settings.footer_newsletter_heading != blank -%}
+              <h3 class="site-footer__newsletter-heading">{{ settings.footer_newsletter_heading }}</h3>
+            {%- endif -%}
+            {%- if settings.footer_newsletter_subtext != blank -%}
+              <p class="site-footer__newsletter-subtext">{{ settings.footer_newsletter_subtext }}</p>
+            {%- endif -%}
+          </div>
+          <div class="site-footer__newsletter-form">
+            {%- form 'customer', id: 'footer-newsletter' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <div class="site-footer__newsletter-field">
+                <input
+                  type="email"
+                  name="contact[email]"
+                  class="site-footer__newsletter-input"
+                  placeholder="{{ 'footer.newsletter_placeholder' | t }}"
+                  required
+                  autocomplete="email"
+                  aria-label="{{ 'footer.newsletter_placeholder' | t }}"
+                >
+                <button type="submit" class="btn btn--accent site-footer__newsletter-btn">
+                  {{ 'footer.newsletter_submit' | t }}
+                </button>
+              </div>
+            {%- endform -%}
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Footer bottom: copyright {%- endcomment -%}
+      <div class="site-footer__bottom">
+        <p class="site-footer__copyright">
+          &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'footer.copyright' | t }}
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  {%- comment -%} ===== SCRIPTS ===== {%- endcomment -%}
+  <script>
+    (function() {
+      var header = document.getElementById('site-header');
+      var lastScroll = 0;
+      var headerHeight = header.offsetHeight;
+
+      function onScroll() {
+        var currentScroll = window.pageYOffset;
+
+        if (currentScroll > headerHeight) {
+          header.classList.add('site-header--sticky');
+        } else {
+          header.classList.remove('site-header--sticky');
+          header.classList.remove('site-header--hidden');
+        }
+
+        if (currentScroll > lastScroll && currentScroll > headerHeight * 2) {
+          header.classList.add('site-header--hidden');
+        } else {
+          header.classList.remove('site-header--hidden');
+        }
+
+        lastScroll = currentScroll;
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      var menuToggle = document.querySelector('[data-menu-toggle]');
+      var mobileMenu = document.getElementById('mobile-menu');
+
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function() {
+          var isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+          menuToggle.setAttribute('aria-expanded', String(!isOpen));
+          menuToggle.setAttribute('aria-label', isOpen ? '{{ "header.menu_open" | t }}' : '{{ "header.menu_close" | t }}');
+          mobileMenu.setAttribute('aria-hidden', String(isOpen));
+          document.body.classList.toggle('mobile-menu-open', !isOpen);
+        });
+      }
+    })();
+  </script>
+
+  {{ 'main.js' | asset_url | script_tag }}
+</body>
+</html>

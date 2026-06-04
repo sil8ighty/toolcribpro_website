@@ -1,0 +1,477 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Manufacturing control for busy job shops",
+        "headline": "Stop losing tools, time, and job knowledge between shifts.",
+        "subheadline": "ToolCrib Pro gives machine shops one operating system for tooling, holders, vises, machines, materials, metrology, maintenance, job files, quotes, invoices, and shop-floor accountability.",
+        "primary_cta_text": "Explore The App",
+        "primary_cta_link": "/pages/features",
+        "secondary_cta_text": "See Savings Potential",
+        "secondary_cta_link": "#savings-potential",
+        "badge_1": "Barcode-ready inventory",
+        "badge_2": "Calibration and maintenance alerts",
+        "badge_3": "Jobs, machines, materials, reports"
+      }
+    },
+    "logo-bar": {
+      "type": "logo-bar",
+      "blocks": {
+        "shop_type_1": { "type": "logo", "settings": { "name": "CNC Job Shops" } },
+        "shop_type_2": { "type": "logo", "settings": { "name": "Tool & Die" } },
+        "shop_type_3": { "type": "logo", "settings": { "name": "Aerospace Suppliers" } },
+        "shop_type_4": { "type": "logo", "settings": { "name": "Prototype Shops" } },
+        "shop_type_5": { "type": "logo", "settings": { "name": "Maintenance Teams" } },
+        "shop_type_6": { "type": "logo", "settings": { "name": "Inspection Labs" } }
+      },
+      "block_order": ["shop_type_1", "shop_type_2", "shop_type_3", "shop_type_4", "shop_type_5", "shop_type_6"],
+      "settings": {
+        "heading": "Built for shops that need control without enterprise complexity"
+      }
+    },
+    "features-grid": {
+      "type": "features-grid",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "tools",
+            "title": "Tooling, holders, and workholding",
+            "description": "Track cutters, inserts, holders, vises, fixtures, pockets, gauge length, storage locations, images, costs, vendors, and custom fields in one searchable system."
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "machines",
+            "title": "Machines and maintenance",
+            "description": "Manage mills, lathes, grinders, EDMs, saws, uptime status, preventive maintenance, service history, and machine-specific tool assignments."
+          }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": {
+            "icon": "jobs",
+            "title": "Jobs, files, estimates, invoices",
+            "description": "Keep job files, setup notes, materials, tooling, machines, quotes, invoices, schedules, and customer context connected from estimate to delivery."
+          }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": {
+            "icon": "metrology",
+            "title": "Metrology and calibration",
+            "description": "Track gauges, micrometers, indicators, CMM assets, certificates, due dates, ownership, and calibration history so quality never depends on memory."
+          }
+        },
+        "feature_5": {
+          "type": "feature",
+          "settings": {
+            "icon": "consumables",
+            "title": "Materials and consumables",
+            "description": "Monitor stock material, inserts, coolant, EDM wire, abrasives, grinding wheels, reorder points, burn rates, and receiving activity."
+          }
+        },
+        "feature_6": {
+          "type": "feature",
+          "settings": {
+            "icon": "calculator",
+            "title": "Calculators and reference data",
+            "description": "Put speeds and feeds, formulas, GD&T, machinability data, and reusable shop knowledge beside the inventory tools your team already uses."
+          }
+        }
+      },
+      "block_order": ["feature_1", "feature_2", "feature_3", "feature_4", "feature_5", "feature_6"],
+      "settings": {
+        "title": "One shop-floor workspace for tooling, jobs, machines, inventory, and accountability",
+        "subtitle": "ToolCrib Pro starts with inventory control, then connects the work around it: machines, jobs, calibration, maintenance, materials, reporting, and accountability."
+      }
+    },
+    "feature-deep-dive": {
+      "type": "feature-deep-dive",
+      "blocks": {
+        "deep_1": {
+          "type": "feature",
+          "settings": {
+            "kicker": "Inventory",
+            "title": "Know what you have, where it is, and who touched it last.",
+            "description": "Turn drawers, cabinets, carts, benches, machines, and inspection shelves into searchable inventory instead of tribal knowledge.",
+            "bullets": "Barcode-ready check-in and check-out|Storage locations, quantities, vendors, costs, and images|Low-stock and reorder visibility for purchasing"
+          }
+        },
+        "deep_2": {
+          "type": "feature",
+          "settings": {
+            "kicker": "Jobs",
+            "title": "Keep job context from disappearing between estimating, setup, and delivery.",
+            "description": "Attach tools, machines, materials, files, schedules, notes, customers, quotes, and invoices to the work instead of scattering them across folders.",
+            "bullets": "Estimate and invoice support|Job files, setup notes, and linked inventory|Better handoffs between shifts and departments"
+          }
+        },
+        "deep_3": {
+          "type": "feature",
+          "settings": {
+            "kicker": "Quality",
+            "title": "Stop chasing calibration dates at the last minute.",
+            "description": "Build a searchable metrology register with due dates, certificate history, ownership, status, and alerts.",
+            "bullets": "Calibration due-date alerts|Certificate and history tracking|Audit-ready records for gauges and inspection assets"
+          }
+        },
+        "deep_4": {
+          "type": "feature",
+          "settings": {
+            "kicker": "Machines",
+            "title": "See machine status, maintenance risk, and tool assignments together.",
+            "description": "A machine is not just an asset. It is tied to maintenance, tooling, jobs, schedules, downtime risk, and shop capacity.",
+            "bullets": "Preventive maintenance schedules|Machine service history|Machine-specific tooling and job context"
+          }
+        },
+        "deep_5": {
+          "type": "feature",
+          "settings": {
+            "kicker": "Purchasing",
+            "title": "Reduce duplicate buys and emergency orders.",
+            "description": "When inventory and usage are visible, purchasing can see what is low, what is duplicated, what is idle, and what needs standardization.",
+            "bullets": "Reorder points and stock visibility|Vendor and cost fields|Consumable pools and burn-rate awareness"
+          }
+        },
+        "deep_6": {
+          "type": "feature",
+          "settings": {
+            "kicker": "Management",
+            "title": "Give owners and leads a clearer view of shop health.",
+            "description": "Dashboards and reports help leadership understand inventory value, maintenance risk, calibration status, job activity, and accountability.",
+            "bullets": "Operational dashboards|Activity history and user accountability|Reports for decisions, audits, and purchasing"
+          }
+        }
+      },
+      "block_order": ["deep_1", "deep_2", "deep_3", "deep_4", "deep_5", "deep_6"],
+      "settings": {
+        "eyebrow": "Click to explore",
+        "title": "Explore the workflows that remove daily shop friction.",
+        "subtitle": "Some shops start with missing tools. Others start with audits, quoting, downtime, purchasing, or shift handoffs. ToolCrib Pro connects those problems instead of solving one tiny slice."
+      }
+    },
+    "screenshot-showcase": {
+      "type": "screenshot-showcase",
+      "blocks": {
+        "screen_1": {
+          "type": "screenshot_tab",
+          "settings": {
+            "tab_label": "Dashboard",
+            "fallback_light": "marketing-dashboard-light.png",
+            "fallback_dark": "marketing-dashboard-dark.png",
+            "summary": "See the shop at a glance",
+            "description": "The dashboard surfaces low stock, upcoming calibration, maintenance risk, job activity, machine status, and recent inventory movement before small issues turn into expensive interruptions."
+          }
+        },
+        "screen_2": {
+          "type": "screenshot_tab",
+          "settings": {
+            "tab_label": "Tooling",
+            "fallback_light": "marketing-tools-card-light.png",
+            "fallback_dark": "marketing-tools-card-dark.png",
+            "summary": "Search and manage every tool record",
+            "description": "Give each cutter, holder, insert, vise, and fixture a structured record with location, quantity, cost, vendor, images, barcode identity, and history."
+          }
+        },
+        "screen_3": {
+          "type": "screenshot_tab",
+          "settings": {
+            "tab_label": "Machines",
+            "fallback_light": "marketing-machines-light.png",
+            "fallback_dark": "marketing-dashboard-dark.png",
+            "summary": "Connect assets to maintenance and jobs",
+            "description": "Machine records help teams see uptime status, service needs, maintenance schedules, assignments, and the operational context around each spindle."
+          }
+        },
+        "screen_4": {
+          "type": "screenshot_tab",
+          "settings": {
+            "tab_label": "Jobs",
+            "fallback_light": "marketing-jobs-card-light.png",
+            "fallback_dark": "marketing-jobs-card-dark.png",
+            "summary": "Keep job files and setup knowledge visible",
+            "description": "Attach files, notes, tools, machines, schedules, estimates, invoices, customers, and materials so repeat work becomes easier and handoffs become cleaner."
+          }
+        },
+        "screen_5": {
+          "type": "screenshot_tab",
+          "settings": {
+            "tab_label": "Metrology",
+            "fallback_light": "marketing-metrology-light.png",
+            "fallback_dark": "marketing-dashboard-dark.png",
+            "summary": "Stay ahead of calibration",
+            "description": "Track gauges, due dates, calibration history, certificates, and owners. The value is simple: fewer surprises before audits and fewer bad assumptions on the floor."
+          }
+        },
+        "screen_6": {
+          "type": "screenshot_tab",
+          "settings": {
+            "tab_label": "Consumables",
+            "fallback_light": "marketing-consumables-light.png",
+            "fallback_dark": "marketing-dashboard-dark.png",
+            "summary": "Control the items that vanish fastest",
+            "description": "Consumable pools help teams manage inserts, coolant, EDM wire, abrasives, wheels, reorder points, and usage patterns before a job stalls."
+          }
+        }
+      },
+      "block_order": ["screen_1", "screen_2", "screen_3", "screen_4", "screen_5", "screen_6"],
+      "settings": {
+        "eyebrow": "Real app screens",
+        "title": "See how the app fits real shop work.",
+        "subtitle": "Click through the major screens, switch between light and dark mode, and expand the notes to see how each workflow helps the floor move faster."
+      }
+    },
+    "savings-potential": {
+      "type": "savings-potential",
+      "blocks": {
+        "save_1": {
+          "type": "metric",
+          "settings": {
+            "label": "Time",
+            "value": "5+ hrs/wk",
+            "description": "A small team losing 10 to 15 minutes per person per day to searching, asking, and rechecking can lose hours every week."
+          }
+        },
+        "save_2": {
+          "type": "metric",
+          "settings": {
+            "label": "Purchasing",
+            "value": "Fewer duplicates",
+            "description": "Before buying another holder, gauge, insert, or tool, the team can check what already exists and where it lives."
+          }
+        },
+        "save_3": {
+          "type": "metric",
+          "settings": {
+            "label": "Quality",
+            "value": "Fewer audit scares",
+            "description": "Calibration alerts and records reduce the scramble that happens when inspection assets are tracked on whiteboards or memory."
+          }
+        },
+        "save_4": {
+          "type": "metric",
+          "settings": {
+            "label": "Downtime",
+            "value": "Less waiting",
+            "description": "Maintenance visibility, consumable reorder points, and job-linked tooling help prevent avoidable delays before the machine is already idle."
+          }
+        }
+      },
+      "block_order": ["save_1", "save_2", "save_3", "save_4"],
+      "settings": {
+        "eyebrow": "Savings potential",
+        "title": "The app pays for itself by making hidden waste visible.",
+        "subtitle": "ToolCrib Pro is not just a nicer spreadsheet. It is a way to reduce search time, duplicate purchasing, calibration risk, downtime, and handoff mistakes.",
+        "formula_label": "Simple ROI prompt",
+        "formula_text": "Estimate the daily cost of searching for tools, hunting down job files, recreating setup knowledge, buying duplicate tooling, chasing calibration records, and waiting on preventable maintenance or consumable shortages."
+      }
+    },
+    "product-ecosystem": {
+      "type": "product-ecosystem",
+      "blocks": {
+        "eco_1": {
+          "type": "ecosystem_card",
+          "settings": {
+            "label": "Hardware",
+            "title": "Barcode scanners and label kits",
+            "text": "Recommended scanners, rugged labels, and printer setups make check-in, check-out, and location moves fast enough for daily shop use.",
+            "cta": "Shop Hardware",
+            "link": "/collections/all"
+          }
+        },
+        "eco_2": {
+          "type": "ecosystem_card",
+          "settings": {
+            "label": "Hardware",
+            "title": "Crib workstation bundles",
+            "text": "Create a clean receiving or crib station with scanner mounts, label supplies, and setup guidance for benches, machines, inspection, and storage.",
+            "cta": "Build A Station",
+            "link": "/collections/all"
+          }
+        },
+        "eco_3": {
+          "type": "ecosystem_card",
+          "settings": {
+            "label": "Digital",
+            "title": "Templates and import packs",
+            "text": "CSV templates, sample maintenance schedules, calibration lists, storage-location maps, and consumable setup packs help teams launch faster.",
+            "cta": "View Digital Products",
+            "link": "/collections/all"
+          }
+        },
+        "eco_4": {
+          "type": "ecosystem_card",
+          "settings": {
+            "label": "Services",
+            "title": "Migration and rollout support",
+            "text": "Offer guided spreadsheet cleanup, data import, labeling strategy, users, permissions, and workflow setup for shops that want help going live.",
+            "cta": "Plan A Rollout",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": ["eco_1", "eco_2", "eco_3", "eco_4"],
+      "settings": {
+        "eyebrow": "Software first, shop system next",
+        "title": "Start with the app. Add hardware and digital products when the workflow is ready.",
+        "subtitle": "Use the software to organize the shop first, then add scanners, labels, station kits, templates, and rollout services as practical next steps.",
+        "primary_label": "Core workspace",
+        "primary_title": "ToolCrib Pro is the command center",
+        "primary_text": "Organize the data first: inventory, jobs, machines, metrology, materials, maintenance, users, and reports. Then use hardware and digital packs to make that workflow faster on the floor.",
+        "primary_cta": "Compare Plans",
+        "primary_link": "/pages/pricing"
+      }
+    },
+    "how-it-works": {
+      "type": "how-it-works",
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "icon": "download",
+            "title": "Start with the app",
+            "description": "Install ToolCrib Pro, choose the plan, and decide which pain to attack first: tools, metrology, machines, jobs, materials, or purchasing."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "icon": "inventory",
+            "title": "Load real shop data",
+            "description": "Import spreadsheets or add records as you go. Build storage locations, barcode identities, reorder points, calibration records, and machine lists."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "icon": "rocket",
+            "title": "Standardize the workflow",
+            "description": "Use scanners, labels, templates, and team permissions to make the system part of daily work instead of another abandoned spreadsheet."
+          }
+        }
+      },
+      "block_order": ["step_1", "step_2", "step_3"],
+      "settings": {
+        "title": "A practical rollout path for busy shops",
+        "subtitle": "The site should make adoption feel doable: start with one workflow, prove value, then expand into hardware and deeper modules."
+      }
+    },
+    "pricing-preview": {
+      "type": "pricing-preview",
+      "blocks": {
+        "plan_1": {
+          "type": "plan",
+          "settings": {
+            "name": "Starter",
+            "tagline": "For testing the workflow",
+            "price_monthly": 0,
+            "price_yearly": 0,
+            "featured": false,
+            "features": "1 workstation|Up to 100 tools|Basic inventory tracking|Barcode-ready records|Speeds and feeds calculator",
+            "cta_text": "Try The System",
+            "cta_link": "/pages/download"
+          }
+        },
+        "plan_2": {
+          "type": "plan",
+          "settings": {
+            "name": "Professional",
+            "tagline": "For active shop control",
+            "price_monthly": 49,
+            "price_yearly": 39,
+            "featured": true,
+            "features": "5 workstations|Unlimited tools and assets|Full inventory management|Peer-to-peer sync|Calibration and maintenance alerts|Job tracking, estimates, and files|Hardware-ready barcode workflows",
+            "cta_text": "Start With ToolCrib Pro",
+            "cta_link": "/pages/download"
+          }
+        },
+        "plan_3": {
+          "type": "plan",
+          "settings": {
+            "name": "Enterprise",
+            "tagline": "For rollout and expansion",
+            "price_monthly": 99,
+            "price_yearly": 79,
+            "featured": false,
+            "features": "Unlimited workstations|Unlimited inventory and assets|Advanced reporting|Custom integrations|Hardware rollout planning|Data migration and onboarding|Priority support",
+            "cta_text": "Plan A Rollout",
+            "cta_link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": ["plan_1", "plan_2", "plan_3"],
+      "settings": {
+        "title": "Choose the plan that fits your shop. Add hardware when it pays for itself.",
+        "subtitle": "Get organized with the software, then expand into scanners, labels, import packs, and rollout support as your team standardizes the system.",
+        "full_pricing_text": "Compare Plans and Implementation Options",
+        "full_pricing_link": "/pages/pricing"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "quote_1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "We did not need another spreadsheet. We needed one place to see tools, gauges, machines, jobs, and who changed what. That is where ToolCrib Pro clicked for us.",
+            "name": "Mike Rennick",
+            "role": "Shop Floor Manager",
+            "company": "Rennick Precision Manufacturing",
+            "stars": 5
+          }
+        },
+        "quote_2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Calibration tracking alone justified it. The alerts and history mean we are not chasing certificates the week before an audit anymore.",
+            "name": "Sarah Chen",
+            "role": "Quality Manager",
+            "company": "Vertex Components",
+            "stars": 5
+          }
+        },
+        "quote_3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The biggest win is fewer interruptions. People can find tools, check materials, and see job context without walking around asking five people.",
+            "name": "Dave Kowalski",
+            "role": "Owner",
+            "company": "Kowalski Tool & Die",
+            "stars": 5
+          }
+        }
+      },
+      "block_order": ["quote_1", "quote_2", "quote_3"],
+      "settings": {
+        "title": "Fewer surprises, cleaner handoffs, better control.",
+        "subtitle": "ToolCrib Pro is built for the practical problems shops already feel every day."
+      }
+    },
+    "cta-banner": {
+      "type": "cta-banner",
+      "settings": {
+        "headline": "Give the shop one place to look before work stops.",
+        "subheadline": "Start with the app. Expand into barcode hardware, labels, templates, setup packs, and rollout help once the workflow is working.",
+        "cta_text": "Explore ToolCrib Pro",
+        "cta_link": "/pages/features",
+        "note": "Software-first plans, hardware-ready workflows, and practical implementation support."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "logo-bar",
+    "features-grid",
+    "feature-deep-dive",
+    "screenshot-showcase",
+    "savings-potential",
+    "product-ecosystem",
+    "how-it-works",
+    "pricing-preview",
+    "testimonials",
+    "cta-banner"
+  ]
+}

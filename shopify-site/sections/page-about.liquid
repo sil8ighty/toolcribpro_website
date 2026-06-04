@@ -1,0 +1,577 @@
+{%- comment -%}
+  ToolCrib Pro — About Page
+  Company story, mission, values, team placeholder
+{%- endcomment -%}
+
+<style>
+  .about-hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    padding: var(--space-32) 0 var(--space-24);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at 20% 80%, rgba(13, 148, 136, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .about-hero__title {
+    font-size: var(--font-size-5xl);
+    font-weight: 800;
+    color: var(--text-inverse);
+    margin-bottom: var(--space-6);
+    position: relative;
+  }
+
+  .about-hero__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-inverse-secondary);
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: var(--line-height-relaxed);
+    position: relative;
+  }
+
+  .about-story {
+    padding: var(--space-24) 0;
+  }
+
+  .about-story__inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .about-story__label {
+    font-size: var(--font-size-sm);
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wider);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+    display: block;
+  }
+
+  .about-story__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    margin-bottom: var(--space-8);
+    color: var(--text-primary);
+  }
+
+  .about-story__text {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--space-6);
+  }
+
+  .about-story__text:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Mission */
+  .about-mission {
+    padding: var(--space-24) 0;
+    background-color: var(--bg-light);
+  }
+
+  .about-mission__inner {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .about-mission__label {
+    font-size: var(--font-size-sm);
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wider);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+    display: block;
+  }
+
+  .about-mission__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    margin-bottom: var(--space-8);
+  }
+
+  .about-mission__text {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: 0;
+  }
+
+  /* Values */
+  .about-values {
+    padding: var(--space-24) 0;
+  }
+
+  .about-values__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+
+  .about-values__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+  }
+
+  .about-values__card {
+    text-align: center;
+    padding: var(--space-8);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    transition: all var(--transition-base);
+  }
+
+  .about-values__card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .about-values__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto var(--space-6);
+    color: var(--text-inverse);
+  }
+
+  .about-values__card-title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    margin-bottom: var(--space-4);
+    color: var(--text-primary);
+  }
+
+  .about-values__card-desc {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: 0;
+  }
+
+  /* Team */
+  .about-team {
+    padding: var(--space-24) 0;
+    background-color: var(--bg-light);
+  }
+
+  .about-team__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: var(--space-4);
+  }
+
+  .about-team__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: var(--space-12);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .about-team__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .about-team__member {
+    text-align: center;
+  }
+
+  .about-team__avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+    margin: 0 auto var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-inverse);
+    font-size: var(--font-size-3xl);
+    font-weight: 700;
+    overflow: hidden;
+  }
+
+  .about-team__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-team__name {
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+  }
+
+  .about-team__role {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-bottom: 0;
+  }
+
+  /* CTA */
+  .about-cta {
+    background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-dark-secondary) 100%);
+    padding: var(--space-20) 0;
+    text-align: center;
+  }
+
+  .about-cta__title {
+    font-size: var(--font-size-4xl);
+    font-weight: 800;
+    color: var(--text-inverse);
+    margin-bottom: var(--space-4);
+  }
+
+  .about-cta__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--text-inverse-secondary);
+    margin-bottom: var(--space-8);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .about-cta__actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .about-values__grid,
+    .about-team__grid {
+      grid-template-columns: 1fr;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .about-hero {
+      padding: var(--space-24) 0 var(--space-16);
+    }
+  }
+</style>
+
+{%- comment -%} ===== HERO ===== {%- endcomment -%}
+<section class="about-hero">
+  <div class="container">
+    <h1 class="about-hero__title">{{ section.settings.hero_title }}</h1>
+    <p class="about-hero__subtitle">{{ section.settings.hero_subtitle }}</p>
+  </div>
+</section>
+
+{%- comment -%} ===== OUR STORY ===== {%- endcomment -%}
+<section class="about-story fade-in-section">
+  <div class="container">
+    <div class="about-story__inner">
+      <span class="about-story__label">Our Story</span>
+      <h2 class="about-story__title">{{ section.settings.story_title }}</h2>
+      <p class="about-story__text">
+        We've spent years working in and around machine shops. We've seen the frustration of digging through drawers looking for a 3/8" ball endmill that someone "borrowed" three shifts ago. We've watched shop managers track thousands of dollars in tooling on sticky notes and spreadsheets that no one updates.
+      </p>
+      <p class="about-story__text">
+        We've seen calibration deadlines slip because the gage log was buried in a filing cabinet. We've watched shops eat the cost of duplicate tool orders because nobody could confirm what was actually on hand.
+      </p>
+      <p class="about-story__text">
+        ToolCrib Pro started as a simple question: why does enterprise-grade tool management software cost six figures and take months to deploy? Small and mid-size shops deserve the same level of control over their tooling — without the price tag, the IT department, or the cloud dependency.
+      </p>
+      <p class="about-story__text">
+        So we built it. A desktop application that runs on your shop floor, stores data on your machines, syncs over your local network, and gives you complete visibility into every cutter, gage, fixture, and consumable you own. No cloud subscription required. No internet dependency. Just a tool management system that works the way your shop works.
+      </p>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== MISSION ===== {%- endcomment -%}
+<section class="about-mission fade-in-section">
+  <div class="container">
+    <div class="about-mission__inner">
+      <span class="about-mission__label">Our Mission</span>
+      <h2 class="about-mission__title">{{ section.settings.mission_title }}</h2>
+      <p class="about-mission__text">
+        {{ section.settings.mission_text }}
+      </p>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== VALUES ===== {%- endcomment -%}
+<section class="about-values fade-in-section">
+  <div class="container">
+    <h2 class="about-values__title">What We Believe</h2>
+    <div class="about-values__grid">
+
+      <div class="about-values__card">
+        <div class="about-values__icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <h3 class="about-values__card-title">{{ section.settings.value1_title }}</h3>
+        <p class="about-values__card-desc">{{ section.settings.value1_desc }}</p>
+      </div>
+
+      <div class="about-values__card">
+        <div class="about-values__icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+        </div>
+        <h3 class="about-values__card-title">{{ section.settings.value2_title }}</h3>
+        <p class="about-values__card-desc">{{ section.settings.value2_desc }}</p>
+      </div>
+
+      <div class="about-values__card">
+        <div class="about-values__icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"></polyline><line x1="12" y1="12" x2="12" y2="21"></line><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"></path></svg>
+        </div>
+        <h3 class="about-values__card-title">{{ section.settings.value3_title }}</h3>
+        <p class="about-values__card-desc">{{ section.settings.value3_desc }}</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== TEAM ===== {%- endcomment -%}
+<section class="about-team fade-in-section">
+  <div class="container">
+    <h2 class="about-team__title">{{ section.settings.team_title }}</h2>
+    <p class="about-team__subtitle">{{ section.settings.team_subtitle }}</p>
+    <div class="about-team__grid">
+      {%- for block in section.blocks -%}
+        <div class="about-team__member" {{ block.shopify_attributes }}>
+          <div class="about-team__avatar">
+            {%- if block.settings.avatar != blank -%}
+              <img
+                src="{{ block.settings.avatar | image_url: width: 240 }}"
+                alt="{{ block.settings.name }}"
+                width="120"
+                height="120"
+                loading="lazy"
+              >
+            {%- else -%}
+              {{ block.settings.name | slice: 0 }}
+            {%- endif -%}
+          </div>
+          <div class="about-team__name">{{ block.settings.name }}</div>
+          <p class="about-team__role">{{ block.settings.role }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ===== BOTTOM CTA ===== {%- endcomment -%}
+<section class="about-cta">
+  <div class="container">
+    <h2 class="about-cta__title">{{ section.settings.cta_title }}</h2>
+    <p class="about-cta__subtitle">{{ section.settings.cta_subtitle }}</p>
+    <div class="about-cta__actions">
+      <a href="{{ section.settings.cta_primary_link }}" class="btn btn-accent btn-large">
+        {{ section.settings.cta_primary_text }}
+      </a>
+      <a href="{{ section.settings.cta_secondary_link }}" class="btn btn-ghost btn-large">
+        {{ section.settings.cta_secondary_text }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Page",
+  "tag": "section",
+  "class": "section-about-page",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_title",
+      "label": "Hero title",
+      "default": "Built by Machinists, for Machinists"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "Hero subtitle",
+      "default": "We know the shop floor because we've worked on it. ToolCrib Pro exists because we got tired of the same problems every shop faces."
+    },
+    {
+      "type": "header",
+      "content": "Story"
+    },
+    {
+      "type": "text",
+      "id": "story_title",
+      "label": "Story title",
+      "default": "We've Been in Your Shoes"
+    },
+    {
+      "type": "header",
+      "content": "Mission"
+    },
+    {
+      "type": "text",
+      "id": "mission_title",
+      "label": "Mission title",
+      "default": "Empowering Every Shop to Run Like the Best Shops"
+    },
+    {
+      "type": "textarea",
+      "id": "mission_text",
+      "label": "Mission text",
+      "default": "We believe every machine shop — from a three-person garage operation to a 50-machine production floor — deserves world-class tool management. Our mission is to give small and mid-size manufacturers the same control over their tooling, quality, and costs that only the largest shops have traditionally been able to afford."
+    },
+    {
+      "type": "header",
+      "content": "Values"
+    },
+    {
+      "type": "text",
+      "id": "value1_title",
+      "label": "Value 1 title",
+      "default": "Your Shop, Your Data"
+    },
+    {
+      "type": "textarea",
+      "id": "value1_desc",
+      "label": "Value 1 description",
+      "default": "Your tool data, job files, and business information live on your machines, under your roof. We built ToolCrib Pro to run locally because we believe you should own and control your data completely."
+    },
+    {
+      "type": "text",
+      "id": "value2_title",
+      "label": "Value 2 title",
+      "default": "Built for the Shop Floor"
+    },
+    {
+      "type": "textarea",
+      "id": "value2_desc",
+      "label": "Value 2 description",
+      "default": "Software for machinists should work where machinists work. That means fast search, barcode scanning, big click targets for gloved hands, and zero dependence on a stable internet connection."
+    },
+    {
+      "type": "text",
+      "id": "value3_title",
+      "label": "Value 3 title",
+      "default": "Always Improving"
+    },
+    {
+      "type": "textarea",
+      "id": "value3_desc",
+      "label": "Value 3 description",
+      "default": "We ship updates based on direct feedback from the shops that use ToolCrib Pro every day. If something doesn't work the way it should on a real shop floor, we fix it. No roadmap committee required."
+    },
+    {
+      "type": "header",
+      "content": "Team"
+    },
+    {
+      "type": "text",
+      "id": "team_title",
+      "label": "Team section title",
+      "default": "The People Behind ToolCrib Pro"
+    },
+    {
+      "type": "textarea",
+      "id": "team_subtitle",
+      "label": "Team subtitle",
+      "default": "A small, focused team with deep roots in manufacturing and software."
+    },
+    {
+      "type": "header",
+      "content": "Bottom CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta_title",
+      "label": "CTA title",
+      "default": "Ready to Modernize Your Tool Crib?"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_subtitle",
+      "label": "CTA subtitle",
+      "default": "Join hundreds of shops that have ditched the spreadsheets and sticky notes."
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_text",
+      "label": "Primary CTA text",
+      "default": "Start Your Free Trial"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_link",
+      "label": "Primary CTA link"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_text",
+      "label": "Secondary CTA text",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_link",
+      "label": "Secondary CTA link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "team_member",
+      "name": "Team Member",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Team Member"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role",
+          "default": "Position"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

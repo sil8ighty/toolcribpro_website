@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "pricing-main": {
+      "type": "page-pricing",
+      "settings": {}
+    }
+  },
+  "order": [
+    "pricing-main"
+  ]
+}

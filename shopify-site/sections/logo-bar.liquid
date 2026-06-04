@@ -1,0 +1,191 @@
+<section class="logo-bar" id="logo-bar-{{ section.id }}">
+  <div class="logo-bar__container">
+    <p class="logo-bar__heading">{{ section.settings.heading }}</p>
+    <div class="logo-bar__track">
+      <div class="logo-bar__scroll">
+        {% for block in section.blocks %}
+          <div class="logo-bar__item" {{ block.shopify_attributes }}>
+            {% if block.settings.logo != blank %}
+              <img
+                src="{{ block.settings.logo | image_url: width: 160 }}"
+                alt="{{ block.settings.name }}"
+                class="logo-bar__logo"
+                loading="lazy"
+                width="140"
+                height="48"
+              >
+            {% else %}
+              <div class="logo-bar__placeholder">
+                <span class="logo-bar__placeholder-text">{{ block.settings.name }}</span>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+        {% comment %} Duplicate for seamless scroll {% endcomment %}
+        {% for block in section.blocks %}
+          <div class="logo-bar__item" aria-hidden="true">
+            {% if block.settings.logo != blank %}
+              <img
+                src="{{ block.settings.logo | image_url: width: 160 }}"
+                alt=""
+                class="logo-bar__logo"
+                loading="lazy"
+                width="140"
+                height="48"
+              >
+            {% else %}
+              <div class="logo-bar__placeholder">
+                <span class="logo-bar__placeholder-text">{{ block.settings.name }}</span>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .logo-bar {
+    padding: 48px 0;
+    background: #f8f9fb;
+    border-top: 1px solid #ebedf0;
+    border-bottom: 1px solid #ebedf0;
+    overflow: hidden;
+  }
+
+  .logo-bar__container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  .logo-bar__heading {
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #8a919e;
+    margin: 0 0 32px;
+  }
+
+  .logo-bar__track {
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  }
+
+  .logo-bar__scroll {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    animation: logo-bar-scroll 30s linear infinite;
+    width: max-content;
+  }
+
+  @keyframes logo-bar-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .logo-bar__scroll:hover {
+    animation-play-state: paused;
+  }
+
+  .logo-bar__item {
+    flex-shrink: 0;
+  }
+
+  .logo-bar__logo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.45;
+    filter: grayscale(100%);
+    transition: opacity 0.3s ease, filter 0.3s ease;
+  }
+
+  .logo-bar__logo:hover {
+    opacity: 0.75;
+    filter: grayscale(0%);
+  }
+
+  .logo-bar__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 24px;
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 6px;
+    border: 1px dashed rgba(0, 0, 0, 0.1);
+  }
+
+  .logo-bar__placeholder-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #a0a7b4;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 600px) {
+    .logo-bar {
+      padding: 32px 0;
+    }
+
+    .logo-bar__scroll {
+      gap: 40px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Logo Bar",
+  "tag": "section",
+  "class": "section-logo-bar",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Trusted by 500+ Machine Shops Nationwide"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Company Name",
+          "default": "Machine Shop"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Logo Bar",
+      "blocks": [
+        { "type": "logo", "settings": { "name": "Precision Parts Inc." } },
+        { "type": "logo", "settings": { "name": "Atlas CNC" } },
+        { "type": "logo", "settings": { "name": "Midwest Machining" } },
+        { "type": "logo", "settings": { "name": "Summit Aerospace" } },
+        { "type": "logo", "settings": { "name": "ProTool Manufacturing" } },
+        { "type": "logo", "settings": { "name": "Valley Machine Works" } },
+        { "type": "logo", "settings": { "name": "Titan Tool & Die" } },
+        { "type": "logo", "settings": { "name": "Eagle Precision" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
